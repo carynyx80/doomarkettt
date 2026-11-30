@@ -122,7 +122,7 @@ export function TradePanel({
     setAmount(formatUnits(v, 18, side === "buy" ? 6 : 4));
   };
 
-  const fee = cfg.data ? cfg.data.tradeFeeBps + cfg.data.creatorFeeBps : null;
+  const fee = cfg.data ? cfg.data.tradeFeeBps : null; // creator share is carved out of the trade fee, not added
   const disabledReason = closed
     ? token.status === "GRADUATED"
       ? "Graduated: trading moved to the DEX"

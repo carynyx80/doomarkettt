@@ -211,7 +211,7 @@ export default function LaunchPage() {
       </div>
       {cfg.data && (
         <p className="pt-1 text-[11px] text-white/35">
-          Trade fee {(cfg.data.tradeFeeBps + cfg.data.creatorFeeBps) / 100}% · you earn {cfg.data.creatorFeeBps / 100}% of every trade as creator.
+          Trade fee {cfg.data.tradeFeeBps / 100}% · as creator you earn {cfg.data.creatorFeeBps / 100}% of every trade, paid out of that fee.
         </p>
       )}
       {status === "authed" && hypeBal !== null && (

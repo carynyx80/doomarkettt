@@ -548,7 +548,7 @@ function FeeEditor({ settings, saving, onSave }: { settings: RuntimeSettings; sa
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {f("tradeFeeBps", "Trade fee", "bps")}
-        {f("creatorFeeBps", "Creator fee", "bps")}
+        {f("creatorFeeBps", "Creator share (of trade fee)", "bps")}
         {f("launchFeeHype", "Launch fee", "HYPE")}
         {f("manualReviewThreshold", "Manual review above", "HYPE eq.")}
         {f("userDailyWithdrawLimit", "User daily limit", "HYPE eq.")}

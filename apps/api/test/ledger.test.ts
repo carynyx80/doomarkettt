@@ -42,3 +42,28 @@ describe("double-entry ledger", () => {
     await app.close();
   });
 });
+
+describe("live-mode guard", () => {
+  beforeEach(resetDb);
+  const log = { warn: () => {} } as never;
+
+  it("refuses to start live with paper balances, wipes them only on explicit opt-in", async () => {
+    const { liveModeGuard } = await import("../src/live-guard.js");
+    const env = { ...testEnv(), MODE: "live" as const };
+    const u = await prisma.user.create({ data: { address: "0x00000000000000000000000000000000000000aa" } });
+    await prisma.$transaction((tx) => transfer(tx, "PAPER_FAUCET", null, acct.faucet("HYPE"), acct.user(u.id, "HYPE"), 100n));
+    await expect(liveModeGuard(prisma, env, log)).rejects.toThrow(/paper-mode balances/);
+    process.env.WIPE_PAPER_DATA_ON_BOOT = "true";
+    try {
+      // never wipes once real money has moved
+      await prisma.deposit.create({ data: { txHash: "0x1", fromAddress: "0x1", userId: u.id, asset: "HYPE", amount: "1", blockNumber: 1n, blockHash: "0x1" } });
+      await expect(liveModeGuard(prisma, env, log)).rejects.toThrow(/mixes paper/);
+      await prisma.deposit.deleteMany();
+      await liveModeGuard(prisma, env, log);
+      expect(await prisma.user.count()).toBe(0);
+      await liveModeGuard(prisma, env, log); // clean db: no-op
+    } finally {
+      delete process.env.WIPE_PAPER_DATA_ON_BOOT;
+    }
+  });
+});

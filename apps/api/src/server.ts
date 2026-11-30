@@ -1,5 +1,6 @@
 import { loadEnv } from "./env.js";
 import { buildApp } from "./app.js";
+import { liveModeGuard } from "./live-guard.js";
 import { DepositWatcher } from "./chain/watcher.js";
 import { WithdrawalWorker } from "./services/withdrawals.js";
 import { reconcile } from "./services/reconcile.js";
@@ -7,6 +8,7 @@ import { broadcastTick } from "./services/trading.js";
 
 const env = loadEnv();
 const { app, ctx, graduation } = await buildApp(env);
+await liveModeGuard(ctx.db, env, ctx.log);
 await app.listen({ port: env.PORT, host: env.HOST });
 ctx.log.info({ mode: env.MODE, chainId: env.CHAIN_ID, company: env.COMPANY_WALLET_ADDRESS }, "DOOMARKET api up");
 

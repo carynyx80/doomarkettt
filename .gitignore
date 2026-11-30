@@ -12,3 +12,4 @@ packages/token/cache
 packages/token/out-test
 .pgdata
 .uploads
+*.tsbuildinfo

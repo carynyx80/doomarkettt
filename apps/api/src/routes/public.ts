@@ -1,7 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
-import type { PublicStats, FeedItem } from "@darkbid/shared";
-import { quoteBuy, quoteSell, quoteQuery } from "@darkbid/shared";
+import type { PublicStats, FeedItem } from "@doomarket/shared";
+import { quoteBuy, quoteSell, quoteQuery } from "@doomarket/shared";
 import { big } from "../ledger.js";
 import { HttpError, type Ctx } from "../ctx.js";
 import { candles, curveOf, publicWhere, toPublic, usdTarget, volume24h } from "../services/tokens.js";

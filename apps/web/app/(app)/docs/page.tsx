@@ -9,7 +9,7 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
     title: "Overview",
     body: (
       <p>
-        DARKBID is a private token launchpad on Elysium. Trading happens against a bonding curve held in an off-chain ledger, so individual trades are never broadcast. When a
+        DOOMARKET is a private token launchpad on Elysium. Trading happens against a bonding curve held in an off-chain ledger, so individual trades are never broadcast. When a
         token reaches its graduation target it is deployed on-chain and paired on a DEX.
       </p>
     ),
@@ -87,7 +87,7 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <p>
         Newly launched tokens are highly speculative and can lose all value. Privacy features protect trade information from the public; they do not protect against market risk.
-        Only trade what you can afford to lose. Nothing on DARKBID is financial advice.
+        Only trade what you can afford to lose. Nothing on DOOMARKET is financial advice.
       </p>
     ),
   },
@@ -97,7 +97,7 @@ export default function DocsPage() {
   return (
     <div className="mx-auto max-w-5xl">
       <PageHeader eyebrow="Docs" title="Documentation">
-        Everything you need to launch, trade and withdraw on DARKBID.
+        Everything you need to launch, trade and withdraw on DOOMARKET.
       </PageHeader>
       <div className="grid gap-10 lg:grid-cols-[200px_1fr]">
         <nav className="hidden lg:block" aria-label="Docs sections">

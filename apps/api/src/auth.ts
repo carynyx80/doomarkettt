@@ -2,7 +2,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { parseSiweMessage, validateSiweMessage } from "viem/siwe";
 import { verifyMessage, type Hex } from "viem";
 import { randomBytes } from "node:crypto";
-import { siweVerifyBody } from "@darkbid/shared";
+import { siweVerifyBody } from "@doomarket/shared";
 import type { User } from "@prisma/client";
 import { HttpError, type Ctx } from "./ctx.js";
 import { fundPaper, getOrCreateUser } from "./services/users.js";
@@ -19,7 +19,7 @@ declare module "@fastify/jwt" {
   }
 }
 
-export const SESSION_COOKIE = "darkbid_session";
+export const SESSION_COOKIE = "doomarket_session";
 
 export async function loadUser(ctx: Ctx, req: FastifyRequest): Promise<User | null> {
   const token = req.cookies[SESSION_COOKIE];

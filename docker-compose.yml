@@ -1,18 +1,18 @@
-# Local development services for DARKBID: `docker compose up -d`
+# Local development services for DOOMARKET: `docker compose up -d`
 services:
   postgres:
     image: postgres:16
     restart: unless-stopped
     environment:
-      POSTGRES_USER: darkbid
-      POSTGRES_PASSWORD: darkbid
-      POSTGRES_DB: darkbid
+      POSTGRES_USER: doomarket
+      POSTGRES_PASSWORD: doomarket
+      POSTGRES_DB: doomarket
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U darkbid -d darkbid"]
+      test: ["CMD-SHELL", "pg_isready -U doomarket -d doomarket"]
       interval: 5s
       timeout: 3s
       retries: 10

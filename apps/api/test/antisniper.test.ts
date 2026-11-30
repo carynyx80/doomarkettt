@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import { parseUnits } from "@darkbid/shared";
+import { parseUnits } from "@doomarket/shared";
 import { prisma, resetDb, testEnv, makeApp, login, newAccount } from "./helpers.js";
 
 describe("anti-sniper", () => {

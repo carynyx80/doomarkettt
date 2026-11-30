@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createChart, ColorType, CrosshairMode, type IChartApi, type ISeriesApi, type UTCTimestamp } from "lightweight-charts";
 import { useQuery } from "@tanstack/react-query";
-import type { Candle } from "@darkbid/shared";
+import type { Candle } from "@doomarket/shared";
 import { api } from "@/lib/api";
 import { weiToNumber, cn } from "./util";
 

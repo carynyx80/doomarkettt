@@ -1,4 +1,4 @@
-import { PAPER_STARTING_HYPE, shadeHandle } from "@darkbid/shared";
+import { PAPER_STARTING_HYPE, shadeHandle } from "@doomarket/shared";
 import type { User } from "@prisma/client";
 import { acct, transfer, type Db, type Tx } from "../ledger.js";
 import type { Env } from "../env.js";

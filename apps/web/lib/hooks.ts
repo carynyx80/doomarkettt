@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import type { PublicStats, PublicToken, TokenStatus } from "@darkbid/shared";
+import type { PublicStats, PublicToken, TokenStatus } from "@doomarket/shared";
 import { api } from "./api";
 import { useAuth } from "./auth";
 import { useChannel } from "./ws";

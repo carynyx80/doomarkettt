@@ -19,7 +19,7 @@ import { StatusChip } from "@/components/app/StatusChip";
 import { fmtMcap, useFlash } from "@/components/app/TokenCard";
 import { useToasts } from "@/components/app/Toast";
 import { cn } from "@/components/app/util";
-import type { PublicToken } from "@darkbid/shared";
+import type { PublicToken } from "@doomarket/shared";
 
 export default function TokenPage() {
   const params = useParams<{ id: string }>();

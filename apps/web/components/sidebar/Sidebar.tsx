@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useAccount } from "wagmi";
-import { ELYSIUM_CHAIN_ID } from "@darkbid/shared";
+import { ELYSIUM_CHAIN_ID } from "@doomarket/shared";
 import { useFocusTrap, useScrollLock, storageGet, storageSet } from "@/lib/a11y";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/cn";
@@ -16,7 +16,7 @@ import { Logo } from "./Logo";
 import { NAV, isActive, type NavItem } from "./nav";
 import { WalletButton } from "./WalletButton";
 
-const STORAGE_KEY = "darkbid.sidebar.collapsed";
+const STORAGE_KEY = "doomarket.sidebar.collapsed";
 const W_OPEN = 248;
 const W_COLLAPSED = 76;
 
@@ -151,7 +151,7 @@ export function Sidebar() {
         aria-label="Primary"
       >
         <div className={cn("mb-6 flex items-center", collapsed ? "justify-center" : "justify-between px-2")}>
-          <Link href="/" aria-label="DARKBID home" className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-purple-light">
+          <Link href="/" aria-label="DOOMARKET home" className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-purple-light">
             <Logo collapsed={collapsed} />
           </Link>
           {!collapsed && (
@@ -182,7 +182,7 @@ export function Sidebar() {
         >
           <Menu className="h-5 w-5" />
         </button>
-        <Link href="/" aria-label="DARKBID home">
+        <Link href="/" aria-label="DOOMARKET home">
           <Logo />
         </Link>
         <span className="w-9" />
@@ -206,7 +206,7 @@ export function Sidebar() {
               className="app-dark absolute inset-y-0 left-0 flex w-[82vw] max-w-[300px] flex-col border-r border-white/10 bg-ink-900 px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4"
             >
               <div className="mb-6 flex items-center justify-between px-2">
-                <Link href="/" aria-label="DARKBID home" onClick={() => setMobileOpen(false)}>
+                <Link href="/" aria-label="DOOMARKET home" onClick={() => setMobileOpen(false)}>
                   <Logo />
                 </Link>
                 <button onClick={() => setMobileOpen(false)} className="rounded-lg p-1.5 text-white/60 hover:bg-white/5 hover:text-white" aria-label="Close menu">

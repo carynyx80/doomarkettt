@@ -1,4 +1,4 @@
-export { darkbidTokenAbi, darkbidTokenBytecode } from "./artifact.js";
+export { doomarketTokenAbi, doomarketTokenBytecode } from "./artifact.js";
 
 /** Minimal Uniswap-V2-style router/factory/pair ABIs used at graduation. */
 export const v2RouterAbi = [

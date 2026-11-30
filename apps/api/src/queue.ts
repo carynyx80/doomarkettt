@@ -7,7 +7,7 @@ export interface Queue {
   close(): Promise<void>;
 }
 
-export function createQueue(redisUrl?: string, name = "darkbid:withdrawals"): Queue {
+export function createQueue(redisUrl?: string, name = "doomarket:withdrawals"): Queue {
   if (redisUrl) {
     const r = new Redis(redisUrl, { maxRetriesPerRequest: null });
     const blocking = r.duplicate();

@@ -11,7 +11,7 @@ const connectors =
   typeof window === "undefined"
     ? []
     : connectorsForWallets([{ groupName: "Wallets", wallets: [metaMaskWallet, rabbyWallet, coinbaseWallet, walletConnectWallet] }], {
-        appName: "DARKBID",
+        appName: "DOOMARKET",
         projectId,
       });
 

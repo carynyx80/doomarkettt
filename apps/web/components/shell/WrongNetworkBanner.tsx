@@ -26,7 +26,7 @@ export function WrongNetworkBanner() {
         >
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-b border-down/30 bg-down/10 px-4 py-2.5 text-sm text-down">
             <span className="inline-flex items-center gap-2 font-semibold">
-              <AlertTriangle className="h-4 w-4" /> Wrong network — DARKBID runs on Elysium.
+              <AlertTriangle className="h-4 w-4" /> Wrong network — DOOMARKET runs on Elysium.
             </span>
             <button
               onClick={() => switchChain({ chainId: elysium.id })}

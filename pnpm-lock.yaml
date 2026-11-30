@@ -13,10 +13,10 @@ importers:
       '@aws-sdk/client-s3':
         specifier: ^3.738.0
         version: 3.1181.0
-      '@darkbid/shared':
+      '@doomarket/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@darkbid/token':
+      '@doomarket/token':
         specifier: workspace:*
         version: link:../../packages/token
       '@fastify/cookie':
@@ -86,7 +86,7 @@ importers:
 
   apps/web:
     dependencies:
-      '@darkbid/shared':
+      '@doomarket/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       '@rainbow-me/rainbowkit':

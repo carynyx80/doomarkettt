@@ -1,5 +1,5 @@
 {
-  "name": "@darkbid/api",
+  "name": "@doomarket/api",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -16,8 +16,8 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.738.0",
-    "@darkbid/shared": "workspace:*",
-    "@darkbid/token": "workspace:*",
+    "@doomarket/shared": "workspace:*",
+    "@doomarket/token": "workspace:*",
     "@fastify/cookie": "^11.0.2",
     "@fastify/cors": "^10.0.2",
     "@fastify/helmet": "^13.0.1",

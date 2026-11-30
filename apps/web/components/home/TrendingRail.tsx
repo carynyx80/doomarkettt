@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
-import type { PublicToken } from "@darkbid/shared";
+import type { PublicToken } from "@doomarket/shared";
 import { TokenAvatar } from "@/components/ui/TokenAvatar";
 import { cn } from "@/lib/cn";
 import { fmtHype, fmtPct, fmtPrice, fmtUsd } from "@/lib/format";

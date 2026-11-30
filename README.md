@@ -1,4 +1,4 @@
-# DARKBID
+# DOOMARKET
 
 A private token launchpad for Elysium (Kinetiq's Hyperliquid L2, chain id `99901`).
 
@@ -51,7 +51,7 @@ apps/
   web/        Next.js frontend (RainbowKit/wagmi, SIWE, admin panel at /admin)
 packages/
   shared/     curve math (bigint, no floats), constants, zod schemas, EIP-712 types — used by api and web
-  token/      Foundry: DarkbidToken.sol (OpenZeppelin ERC-20) + exported ABI/bytecode, V2 router ABIs,
+  token/      Foundry: DoomarketToken.sol (OpenZeppelin ERC-20) + exported ABI/bytecode, V2 router ABIs,
               test-only MockRouter for the Anvil test
 ```
 
@@ -64,8 +64,8 @@ pnpm i
 cp .env.example .env              # set JWT_SECRET; MODE=paper needs no chain secrets
 docker compose up -d              # postgres:16 on 5432, redis:7 on 6379
 cp .env apps/api/.env             # or export the vars; Prisma reads apps/api/.env
-pnpm --filter @darkbid/shared build && pnpm --filter @darkbid/token build
-pnpm --filter @darkbid/api exec prisma migrate deploy   # or: pnpm --filter @darkbid/api migrate:dev
+pnpm --filter @doomarket/shared build && pnpm --filter @doomarket/token build
+pnpm --filter @doomarket/api exec prisma migrate deploy   # or: pnpm --filter @doomarket/api migrate:dev
 pnpm dev:api                      # http://localhost:4000
 pnpm dev:web                      # http://localhost:3000
 ```
@@ -165,7 +165,7 @@ The admin overview shows the wallet balance next to HYPE liabilities. Platform f
 It runs 10s after boot, then **hourly**. Admins can also run it from the panel, or from the CLI:
 
 ```bash
-pnpm --filter @darkbid/api reconcile     # exits 1 if not ok
+pnpm --filter @doomarket/api reconcile     # exits 1 if not ok
 ```
 
 On failure it logs an alert, sets `reconciliationPaused` and pauses withdrawals until an admin investigates.
@@ -186,7 +186,7 @@ On failure it logs an alert, sets `reconciliationPaused` and pauses withdrawals 
 
 ```bash
 pnpm test                                   # all packages
-pnpm --filter @darkbid/api test             # api only
+pnpm --filter @doomarket/api test             # api only
 cd apps/api && npx vitest run test/flow.live.anvil.test.ts
 ```
 
@@ -206,9 +206,9 @@ cd apps/api && npx vitest run test/flow.live.anvil.test.ts
 ## Security notes
 
 - **Keys.** The company private key lives only in the host's secret env. It is read once in `chain/clients.ts` and never logged: pino redacts `*.privateKey`, `*.COMPANY_WALLET_PRIVATE_KEY`, `*.JWT_SECRET`, `*.signature`, cookies and auth headers. Anyone with this key controls every user's funds. Restrict who can read Railway variables.
-- **Custodial risk.** DARKBID is custodial. User funds sit in a single EOA, and balances are database entries backed by that wallet. Daily limits, manual review, reconciliation auto-pause and reorg handling reduce the risk but don't remove it. Consider moving excess funds to cold storage and keeping only working liquidity hot.
+- **Custodial risk.** DOOMARKET is custodial. User funds sit in a single EOA, and balances are database entries backed by that wallet. Daily limits, manual review, reconciliation auto-pause and reorg handling reduce the risk but don't remove it. Consider moving excess funds to cold storage and keeping only working liquidity hot.
 - **What stays private:** who traded which token, trade sizes, balances, holdings and PnL. The api never exposes these to other users or the public.
-- **What is not private:** deposits to and withdrawals from the company wallet are ordinary transfers, publicly visible on Elysium's explorer. An observer can see that an address deposited X HYPE or received Y tokens from DARKBID, and timing analysis can link a withdrawal to recent activity. For that reason the UI suggests **withdrawing to a fresh wallet**. Graduated tokens are public ERC-20s, so their DEX trading is public.
+- **What is not private:** deposits to and withdrawals from the company wallet are ordinary transfers, publicly visible on Elysium's explorer. An observer can see that an address deposited X HYPE or received Y tokens from DOOMARKET, and timing analysis can link a withdrawal to recent activity. For that reason the UI suggests **withdrawing to a fresh wallet**. Graduated tokens are public ERC-20s, so their DEX trading is public.
 - **Deposits must be plain transfers.** The watcher credits top-level native transfers (`tx.to == company`, `value > 0`) and USDC `Transfer` events. It does **not** detect HYPE sent through internal contract calls, such as a smart-contract wallet or a router forwarding funds. Users should send a plain transfer from an EOA. Missed deposits must be credited manually after verification.
 - **Signed withdrawals.** Withdrawals require an EIP-712 signature bound to the chain id, a per-user nonce and an expiry, so replays are rejected. SIWE nonces are single-use. Session cookies are httpOnly and SameSite=Lax.
 

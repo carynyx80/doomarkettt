@@ -4,7 +4,7 @@ const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000").rep
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  transpilePackages: ["@darkbid/shared"],
+  transpilePackages: ["@doomarket/shared"],
   async rewrites() {
     // Proxy the API through the web origin so the session cookie is first-party.
     return [{ source: "/api/:path*", destination: `${API_URL}/:path*` }];

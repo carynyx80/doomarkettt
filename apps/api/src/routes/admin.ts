@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
-import { adminSettingsBody } from "@darkbid/shared";
+import { adminSettingsBody } from "@doomarket/shared";
 import { big, liabilities } from "../ledger.js";
 import type { Ctx } from "../ctx.js";
 import { requireAdmin } from "../auth.js";

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Coins, Lock, Sparkles, Vote } from "lucide-react";
 import { PageHeader } from "@/components/content/PageHeader";
 
-export const metadata: Metadata = { title: "$DARKBID" };
+export const metadata: Metadata = { title: "$DOOMARKET" };
 
 const IDEAS = [
   { icon: Sparkles, title: "Fee discounts", body: "Explored: reduced launch and trade fees for holders." },
@@ -10,11 +10,11 @@ const IDEAS = [
   { icon: Vote, title: "Governance", body: "Explored: a voice in platform parameters such as anti-sniper settings and graduation targets." },
 ];
 
-export default function DarkbidTokenPage() {
+export default function DoomarketTokenPage() {
   return (
     <div className="mx-auto max-w-4xl">
-      <PageHeader eyebrow="Coming soon" title={<>$DARKBID</>}>
-        The platform token for DARKBID is in development. No token has been issued yet — any token claiming to be $DARKBID today is not ours.
+      <PageHeader eyebrow="Coming soon" title={<>$DOOMARKET</>}>
+        The platform token for DOOMARKET is in development. No token has been issued yet — any token claiming to be $DOOMARKET today is not ours.
       </PageHeader>
 
       <div className="relative mb-10 overflow-hidden rounded-3xl border border-purple/30 bg-ink-800 p-8 sm:p-10">

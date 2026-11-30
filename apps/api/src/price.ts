@@ -1,4 +1,4 @@
-import { parseUnits } from "@darkbid/shared";
+import { parseUnits } from "@doomarket/shared";
 
 /** HYPE/USD (1e18-scaled) from Hyperliquid's public info API (allMids), cached 30s. */
 export class PriceFeed {

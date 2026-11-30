@@ -11,13 +11,13 @@ export default async function setup() {
     execSync("npx prisma db push --skip-generate --force-reset", { stdio: "ignore", env: process.env });
     return;
   }
-  const dir = mkdtempSync(join(tmpdir(), "darkbid-pg-"));
+  const dir = mkdtempSync(join(tmpdir(), "doomarket-pg-"));
   const port = 54000 + Math.floor(Math.random() * 1000);
-  const pg = new EmbeddedPostgres({ databaseDir: dir, user: "darkbid", password: "darkbid", port, persistent: false, onLog: () => {} });
+  const pg = new EmbeddedPostgres({ databaseDir: dir, user: "doomarket", password: "doomarket", port, persistent: false, onLog: () => {} });
   await pg.initialise();
   await pg.start();
-  await pg.createDatabase("darkbid_test");
-  process.env.DATABASE_URL = `postgresql://darkbid:darkbid@localhost:${port}/darkbid_test`;
+  await pg.createDatabase("doomarket_test");
+  process.env.DATABASE_URL = `postgresql://doomarket:doomarket@localhost:${port}/doomarket_test`;
   execSync("npx prisma db push --skip-generate", { stdio: "ignore", env: process.env });
   return async () => {
     await pg.stop();

@@ -1,4 +1,4 @@
-import type { TokenStatus, WithdrawalStatus } from "@darkbid/shared";
+import type { TokenStatus, WithdrawalStatus } from "@doomarket/shared";
 export type { AppConfig, TokensResponse, PriceTick, Holding, Portfolio, TokensTab } from "@/lib/hooks";
 
 /** Response shapes mirrored from apps/api/src/routes/*.ts */

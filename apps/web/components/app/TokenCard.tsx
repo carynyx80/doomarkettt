@@ -4,7 +4,7 @@ import Link from "next/link";
 import { memo, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Users } from "lucide-react";
-import type { PublicToken } from "@darkbid/shared";
+import type { PublicToken } from "@doomarket/shared";
 import { ProgressBar, TokenAvatar } from "@/components/ui";
 import { fmtHype, fmtPrice, fmtUsd, timeAgo } from "@/lib/format";
 import { Change, Skeleton } from "./bits";

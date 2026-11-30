@@ -79,7 +79,7 @@ export const adminSettingsBody = z
 /** EIP-712 typed data for withdrawals; shared by web (signing) and api (verifying). */
 export const withdrawTypedData = (chainId: number) =>
   ({
-    domain: { name: "DARKBID", version: "1", chainId },
+    domain: { name: "DOOMARKET", version: "1", chainId },
     types: {
       Withdraw: [
         { name: "asset", type: "string" },

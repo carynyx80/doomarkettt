@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DEFAULT_COMPANY_WALLET, ELYSIUM_CHAIN_ID, ELYSIUM_RPC } from "@darkbid/shared";
+import { DEFAULT_COMPANY_WALLET, ELYSIUM_CHAIN_ID, ELYSIUM_RPC } from "@doomarket/shared";
 
 const bool = z
   .string()

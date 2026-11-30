@@ -1,7 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import { createSiweMessage } from "viem/siwe";
 import { privateKeyToAccount, generatePrivateKey, type PrivateKeyAccount } from "viem/accounts";
-import { withdrawTypedData } from "@darkbid/shared";
+import { withdrawTypedData } from "@doomarket/shared";
 import { getAddress } from "viem";
 import { loadEnv, type Env } from "../src/env.js";
 import { buildApp } from "../src/app.js";
@@ -40,12 +40,12 @@ export type App = Awaited<ReturnType<typeof makeApp>>["app"];
 
 export async function login(app: App, account: PrivateKeyAccount, chainId = 99901) {
   const n = (await app.inject({ method: "GET", url: "/auth/nonce" })).json();
-  const message = createSiweMessage({ domain: n.domain, address: account.address, statement: "Sign in to DARKBID", uri: "http://localhost:3000", version: "1", chainId, nonce: n.nonce });
+  const message = createSiweMessage({ domain: n.domain, address: account.address, statement: "Sign in to DOOMARKET", uri: "http://localhost:3000", version: "1", chainId, nonce: n.nonce });
   const signature = await account.signMessage({ message });
   const res = await app.inject({ method: "POST", url: "/auth/verify", payload: { message, signature } });
   if (res.statusCode !== 200) throw new Error(`login failed: ${res.body}`);
-  const cookie = res.cookies.find((c) => c.name === "darkbid_session")!;
-  return `darkbid_session=${cookie.value}`;
+  const cookie = res.cookies.find((c) => c.name === "doomarket_session")!;
+  return `doomarket_session=${cookie.value}`;
 }
 
 export async function signWithdraw(account: PrivateKeyAccount, m: { asset: string; amount: bigint; destination: string; nonce: bigint; expiry: number }, chainId = 99901) {

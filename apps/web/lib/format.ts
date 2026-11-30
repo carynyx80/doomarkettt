@@ -1,4 +1,4 @@
-import { formatUnits } from "@darkbid/shared";
+import { formatUnits } from "@doomarket/shared";
 
 const SUBSCRIPT = ["₀", "₁", "₂", "₃", "₄", "₅", "₆", "₇", "₈", "₉"];
 const toBig = (v: string | bigint | null | undefined): bigint => {

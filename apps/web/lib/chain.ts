@@ -1,5 +1,5 @@
 import { defineChain } from "viem";
-import { DEFAULT_COMPANY_WALLET, ELYSIUM_CHAIN_ID, ELYSIUM_EXPLORER, ELYSIUM_RPC } from "@darkbid/shared";
+import { DEFAULT_COMPANY_WALLET, ELYSIUM_CHAIN_ID, ELYSIUM_EXPLORER, ELYSIUM_RPC } from "@doomarket/shared";
 
 const RPC = process.env.NEXT_PUBLIC_RPC_URL || ELYSIUM_RPC;
 const EXPLORER = (process.env.NEXT_PUBLIC_EXPLORER_URL || ELYSIUM_EXPLORER).replace(/\/$/, "");

@@ -30,7 +30,7 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <WagmiProvider config={wagmiConfig}>
       <QueryClientProvider client={queryClient}>
-        <RainbowKitProvider theme={theme} initialChain={elysium} modalSize="compact" appInfo={{ appName: "DARKBID" }}>
+        <RainbowKitProvider theme={theme} initialChain={elysium} modalSize="compact" appInfo={{ appName: "DOOMARKET" }}>
           <AuthProvider>{children}</AuthProvider>
         </RainbowKitProvider>
       </QueryClientProvider>

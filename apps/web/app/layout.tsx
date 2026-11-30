@@ -8,11 +8,11 @@ const ui = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700", "8
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "DARKBID — Launch in the dark.", template: "%s · DARKBID" },
+  title: { default: "DOOMARKET — Launch in the dark.", template: "%s · DOOMARKET" },
   description: "The private token launchpad on Elysium. Hidden buyers, zero snipers, stealth launches, auto-graduation to DEX.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  openGraph: { title: "DARKBID — Launch in the dark.", description: "The private token launchpad on Elysium.", type: "website" },
-  twitter: { card: "summary_large_image", title: "DARKBID — Launch in the dark." },
+  openGraph: { title: "DOOMARKET — Launch in the dark.", description: "The private token launchpad on Elysium.", type: "website" },
+  twitter: { card: "summary_large_image", title: "DOOMARKET — Launch in the dark." },
 };
 
 export const viewport: Viewport = {

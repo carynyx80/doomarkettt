@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Radio } from "lucide-react";
-import type { FeedItem } from "@darkbid/shared";
+import type { FeedItem } from "@doomarket/shared";
 import { api } from "@/lib/api";
 import { useChannel } from "@/lib/ws";
 import { timeAgo } from "@/lib/format";

@@ -1,5 +1,5 @@
-import { DEAD_ADDRESS, RESERVE_SUPPLY, TOTAL_SUPPLY, tokenAsset } from "@darkbid/shared";
-import { darkbidTokenAbi, darkbidTokenBytecode, v2FactoryAbi, v2RouterAbi } from "@darkbid/token";
+import { DEAD_ADDRESS, RESERVE_SUPPLY, TOTAL_SUPPLY, tokenAsset } from "@doomarket/shared";
+import { doomarketTokenAbi, doomarketTokenBytecode, v2FactoryAbi, v2RouterAbi } from "@doomarket/token";
 import { encodeDeployData, encodeFunctionData, erc20Abi, keccak256, toHex, type Hex, type TransactionReceipt } from "viem";
 import type { Graduation, GraduationStep } from "@prisma/client";
 import { acct, big, post } from "../ledger.js";
@@ -98,7 +98,7 @@ export class GraduationWorker {
     switch (g.step) {
       case "DEPLOY": {
         if (paper) return save({ tokenAddress: fakeAddr(`token:${g.tokenId}`), deployTx: `paper:${g.tokenId}` });
-        const data = encodeDeployData({ abi: darkbidTokenAbi, bytecode: darkbidTokenBytecode, args: [token.name, token.ticker, TOTAL_SUPPLY, company!] });
+        const data = encodeDeployData({ abi: doomarketTokenAbi, bytecode: doomarketTokenBytecode, args: [token.name, token.ticker, TOTAL_SUPPLY, company!] });
         const r = await this.tx(g, "deployTx", { data });
         if (!r.contractAddress) throw new Error("no contract address in receipt");
         return save({ tokenAddress: r.contractAddress.toLowerCase() });

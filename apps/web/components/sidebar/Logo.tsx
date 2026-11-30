@@ -25,7 +25,7 @@ export function Logo({ collapsed, className }: { collapsed?: boolean; className?
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
       <LogoMark className="shrink-0" />
-      {!collapsed && <span className="font-display text-[17px] font-extrabold tracking-tight">DARKBID</span>}
+      {!collapsed && <span className="font-display text-[17px] font-extrabold tracking-tight">DOOMARKET</span>}
     </span>
   );
 }

@@ -1,4 +1,4 @@
-import { parseUnits } from "@darkbid/shared";
+import { parseUnits } from "@doomarket/shared";
 import type { Db } from "./ledger.js";
 import type { Env } from "./env.js";
 

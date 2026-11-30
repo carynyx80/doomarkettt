@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
-import { launchBody, profileBody, tradeBody, withdrawBody, spotPrice, tokenAsset, isTokenAsset, WAD } from "@darkbid/shared";
+import { launchBody, profileBody, tradeBody, withdrawBody, spotPrice, tokenAsset, isTokenAsset, WAD } from "@doomarket/shared";
 import { big } from "../ledger.js";
 import { HttpError, type Ctx } from "../ctx.js";
 import { requireUser } from "../auth.js";
@@ -119,7 +119,7 @@ export function privateRoutes(app: FastifyInstance, ctx: Ctx) {
     return { id: t.id, status: isLive(t) ? t.status : "STEALTH", liveAt: t.liveAt.toISOString() };
   });
 
-  app.post("/tokens/:id/trade", { ...auth, config: { rateLimit: { max: 30, timeWindow: "1 minute", keyGenerator: (r) => r.cookies?.darkbid_session ?? r.ip } } }, async (req) => {
+  app.post("/tokens/:id/trade", { ...auth, config: { rateLimit: { max: 30, timeWindow: "1 minute", keyGenerator: (r) => r.cookies?.doomarket_session ?? r.ip } } }, async (req) => {
     const { id } = z.object({ id: z.string().max(40) }).parse(req.params);
     const b = tradeBody.parse(req.body);
     const r = await executeTrade(ctx, req.account!.id, id, b.side, BigInt(b.amount), BigInt(b.minOut));

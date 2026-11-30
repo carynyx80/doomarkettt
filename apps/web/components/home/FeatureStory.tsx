@@ -29,7 +29,7 @@ export function FeatureStory() {
   return (
     <section className="relative z-10 bg-paper-off">
       <div className="mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-28">
-        <div className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-purple">Why DARKBID</div>
+        <div className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-purple">Why DOOMARKET</div>
         <h2 className="max-w-3xl font-display text-3xl font-black leading-[1.02] tracking-tight sm:text-5xl">Built so nobody can trade against you.</h2>
       </div>
 

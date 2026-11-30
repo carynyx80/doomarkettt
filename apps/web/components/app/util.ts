@@ -1,4 +1,4 @@
-import { formatUnits, parseUnits } from "@darkbid/shared";
+import { formatUnits, parseUnits } from "@doomarket/shared";
 
 /** Wei string -> JS number. ONLY for display (charts); never for math that hits the API. */
 export function weiToNumber(wei: string | bigint | null | undefined, decimals = 18): number {

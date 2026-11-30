@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ExternalLink, Fingerprint, Loader2, ShieldAlert, Sparkles } from "lucide-react";
 import { useAccount, useSignTypedData } from "wagmi";
-import { formatUnits, tokenAsset, withdrawTypedData } from "@darkbid/shared";
+import { formatUnits, tokenAsset, withdrawTypedData } from "@doomarket/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { explorerAddr, explorerTx } from "@/lib/chain";

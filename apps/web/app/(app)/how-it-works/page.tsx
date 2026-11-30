@@ -9,12 +9,12 @@ const STEPS = [
   {
     icon: ArrowDownToLine,
     title: "Deposit",
-    body: "Send HYPE from any wallet to the DARKBID vault on Elysium. Once confirmed, it is credited to your private in-app balance. Nobody on the public feed can link that deposit to what you buy next.",
+    body: "Send HYPE from any wallet to the DOOMARKET vault on Elysium. Once confirmed, it is credited to your private in-app balance. Nobody on the public feed can link that deposit to what you buy next.",
   },
   {
     icon: Rocket,
     title: "Launch or buy privately",
-    body: "Launch a token in seconds — optionally as a stealth launch that only goes live at a time you choose. Trades settle against the bonding curve inside DARKBID's ledger, so wallets and sizes are never published.",
+    body: "Launch a token in seconds — optionally as a stealth launch that only goes live at a time you choose. Trades settle against the bonding curve inside DOOMARKET's ledger, so wallets and sizes are never published.",
   },
   {
     icon: GraduationCap,
@@ -37,7 +37,7 @@ export default function HowItWorksPage() {
   return (
     <div className="mx-auto max-w-5xl">
       <PageHeader eyebrow="How it works" title={<>Four steps. Zero exposure.</>}>
-        DARKBID is a launchpad where the order flow stays dark until a token graduates. Here&apos;s the full lifecycle.
+        DOOMARKET is a launchpad where the order flow stays dark until a token graduates. Here&apos;s the full lifecycle.
       </PageHeader>
 
       <ol className="grid gap-4 sm:grid-cols-2">

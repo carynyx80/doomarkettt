@@ -8,7 +8,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { fmtHype, shortAddr, timeAgo } from "@/lib/format";
 import { explorerAddr, explorerTx } from "@/lib/chain";
-import { formatUnits } from "@darkbid/shared";
+import { formatUnits } from "@doomarket/shared";
 import { PageTitle, Panel, Skeleton, Toggle, Field, inputCls, Empty } from "@/components/app/bits";
 import { SignInButton } from "@/components/app/AuthGate";
 import { StatusChip } from "@/components/app/StatusChip";

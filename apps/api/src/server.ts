@@ -8,7 +8,7 @@ import { broadcastTick } from "./services/trading.js";
 const env = loadEnv();
 const { app, ctx, graduation } = await buildApp(env);
 await app.listen({ port: env.PORT, host: env.HOST });
-ctx.log.info({ mode: env.MODE, chainId: env.CHAIN_ID, company: env.COMPANY_WALLET_ADDRESS }, "DARKBID api up");
+ctx.log.info({ mode: env.MODE, chainId: env.CHAIN_ID, company: env.COMPANY_WALLET_ADDRESS }, "DOOMARKET api up");
 
 if (!env.DISABLE_WORKERS) {
   graduation.start();

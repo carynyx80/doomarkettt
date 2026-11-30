@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { CheckCircle2, Copy, ExternalLink, FlaskConical, Loader2, ShieldCheck } from "lucide-react";
 import { erc20Abi, type Hash } from "viem";
 import { useBalance, useBlockNumber, useSendTransaction, useWaitForTransactionReceipt, useWriteContract, useAccount } from "wagmi";
-import { formatUnits } from "@darkbid/shared";
+import { formatUnits } from "@doomarket/shared";
 import { api } from "@/lib/api";
 import { explorerTx } from "@/lib/chain";
 import { useConfig } from "@/lib/hooks";
@@ -77,7 +77,7 @@ function PaperNotice() {
         <div>
           <p className="font-display text-lg font-semibold text-white">Paper mode: no real deposits</p>
           <p className="mt-1 text-sm text-white/55">
-            DARKBID is running on <span className="text-white">Paper HYPE</span>. Every wallet receives <span className="font-mono text-white">100 HYPE</span> the first time it signs in, so you can launch and trade
+            DOOMARKET is running on <span className="text-white">Paper HYPE</span>. Every wallet receives <span className="font-mono text-white">100 HYPE</span> the first time it signs in, so you can launch and trade
             risk-free. On-chain deposits are disabled until live mode.
           </p>
           <button disabled className="mt-4 cursor-not-allowed rounded-xl bg-white/[0.06] px-4 py-2 text-sm text-white/40">

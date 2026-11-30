@@ -1,5 +1,5 @@
 {
-  "name": "@darkbid/web",
+  "name": "@doomarket/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,7 +10,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@darkbid/shared": "workspace:*",
+    "@doomarket/shared": "workspace:*",
     "@rainbow-me/rainbowkit": "2.2.4",
     "@tanstack/react-query": "~5.66.0",
     "framer-motion": "~11.18.2",

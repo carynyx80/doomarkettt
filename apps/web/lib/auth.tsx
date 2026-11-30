@@ -85,7 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           nonce,
           uri: window.location.origin,
           version: "1",
-          statement: "Sign in to DARKBID. This request will not trigger a transaction or cost any gas.",
+          statement: "Sign in to DOOMARKET. This request will not trigger a transaction or cost any gas.",
           issuedAt: new Date(),
         });
         const signature = await signMessageAsync({ message });

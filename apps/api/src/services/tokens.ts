@@ -1,4 +1,4 @@
-import { graduationProgressBps, marketCapHype, marketCapUsd, spotPrice, BPS, CURVE_CONFIG, WAD, type CurveState, type PublicToken, type Candle } from "@darkbid/shared";
+import { graduationProgressBps, marketCapHype, marketCapUsd, spotPrice, BPS, CURVE_CONFIG, WAD, type CurveState, type PublicToken, type Candle } from "@doomarket/shared";
 import type { Prisma, Token, User } from "@prisma/client";
 import { big, type Db } from "../ledger.js";
 import { creatorLabel } from "./users.js";

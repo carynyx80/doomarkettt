@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowDownToLine, ArrowUpFromLine, Briefcase, Rocket, Trophy } from "lucide-react";
-import { formatUnits } from "@darkbid/shared";
+import { formatUnits } from "@doomarket/shared";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { useConfig, usePortfolio } from "@/lib/hooks";

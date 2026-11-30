@@ -1,6 +1,6 @@
 "use client";
 
-import { WAD } from "@darkbid/shared";
+import { WAD } from "@doomarket/shared";
 import { useStats } from "@/lib/hooks";
 import { CountUp } from "./CountUp";
 

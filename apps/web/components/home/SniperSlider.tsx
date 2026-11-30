@@ -39,7 +39,7 @@ function Rows({ trades, redacted }: { trades: FakeTrade[]; redacted: boolean }) 
   );
 }
 
-/** Draggable before/after: exposed public launchpad vs. DARKBID's redacted feed. */
+/** Draggable before/after: exposed public launchpad vs. DOOMARKET's redacted feed. */
 export function SniperSlider() {
   const trades = useMemo(() => fakeTrades(9, 11), []);
   const [pct, setPct] = useState(50);
@@ -60,7 +60,7 @@ export function SniperSlider() {
           <h2 className="font-display text-3xl font-black leading-[1.02] tracking-tight sm:text-5xl">
             What snipers see.
             <br />
-            <span className="text-black/35">vs. what they see on DARKBID.</span>
+            <span className="text-black/35">vs. what they see on DOOMARKET.</span>
           </h2>
         </div>
 
@@ -88,7 +88,7 @@ export function SniperSlider() {
           {/* right: redacted, clipped from divider */}
           <div className="absolute inset-0 bg-[#100d16]" style={{ clipPath: `inset(0 0 0 ${pct}%)` }} aria-hidden="true">
             <div className="flex items-center justify-end px-4 pt-5 sm:px-6">
-              <span className="rounded-full bg-purple/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-purple-light">DARKBID</span>
+              <span className="rounded-full bg-purple/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-purple-light">DOOMARKET</span>
             </div>
             <div className="pt-3">
               <Rows trades={trades} redacted />
@@ -101,7 +101,7 @@ export function SniperSlider() {
             <div
               role="slider"
               tabIndex={0}
-              aria-label="Compare public launchpad and DARKBID"
+              aria-label="Compare public launchpad and DOOMARKET"
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.round(pct)}
@@ -118,7 +118,7 @@ export function SniperSlider() {
           </div>
         </div>
         <p className="mt-4 text-sm text-black/50">
-          Same trades. On a public launchpad every wallet and size is a signal to copy, front-run or dump on. On DARKBID the feed only shows that a trade happened.
+          Same trades. On a public launchpad every wallet and size is a signal to copy, front-run or dump on. On DOOMARKET the feed only shows that a trade happened.
         </p>
       </div>
     </section>

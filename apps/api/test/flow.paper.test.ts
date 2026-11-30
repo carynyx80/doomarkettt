@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import WebSocket from "ws";
-import { parseUnits, tokenAsset } from "@darkbid/shared";
+import { parseUnits, tokenAsset } from "@doomarket/shared";
 import { prisma, resetDb, testEnv, makeApp, login, newAccount, signWithdraw, type App } from "./helpers.js";
 import { ledgerTotals } from "../src/ledger.js";
 import { WithdrawalWorker } from "../src/services/withdrawals.js";

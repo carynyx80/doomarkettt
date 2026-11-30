@@ -27,16 +27,16 @@ export function HomeNav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="mx-auto mt-3 flex max-w-6xl items-center justify-between rounded-full border border-black/[0.06] bg-white/70 px-3 py-2 shadow-[0_8px_30px_rgba(10,10,11,0.05)] backdrop-blur-xl mx-3 sm:mx-6 sm:px-4 xl:mx-auto">
-        <Link href="/" className="flex items-center gap-2" aria-label="DARKBID home">
+        <Link href="/" className="flex items-center gap-2" aria-label="DOOMARKET home">
           <LogoMark className="h-7 w-7" />
-          <span className="font-display text-sm font-extrabold tracking-tight sm:text-base">DARKBID</span>
+          <span className="font-display text-sm font-extrabold tracking-tight sm:text-base">DOOMARKET</span>
         </Link>
         <nav className="hidden items-center gap-6 text-sm font-semibold text-black/60 md:flex" aria-label="Marketing">
           <a href="#how" className="hover:text-ink">
             How it works
           </a>
           <a href="#token" className="hover:text-ink">
-            $DARKBID
+            $DOOMARKET
           </a>
           <a href="#faq" className="hover:text-ink">
             FAQ
@@ -99,13 +99,13 @@ export function TokenSection() {
           <div className="relative grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
             <div>
               <span className="rounded-full border border-purple/40 bg-purple/15 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-purple-light">Coming soon</span>
-              <h2 className="mt-5 font-display text-4xl font-black tracking-tight sm:text-6xl">$DARKBID</h2>
+              <h2 className="mt-5 font-display text-4xl font-black tracking-tight sm:text-6xl">$DOOMARKET</h2>
               <p className="mt-4 max-w-lg text-base leading-relaxed text-white/60">
                 The platform token is in development. We&apos;re exploring utility like fee discounts, early access to new privacy tools and a say in platform parameters.
                 Nothing has been issued yet. Details will be published here first.
               </p>
               <Link
-                href="/darkbid"
+                href="/doomarket"
                 className="mt-7 inline-flex rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold hover:border-purple-light hover:text-purple-light"
               >
                 Read more
@@ -128,8 +128,8 @@ export function TokenSection() {
 
 const FAQS = [
   {
-    q: "How is DARKBID private if it runs on a blockchain?",
-    a: "Deposits and withdrawals are on-chain, but trading on the bonding curve settles in DARKBID's internal ledger. The public only sees token-level data (price, market cap, holders) and an anonymous feed of buy/sell events, with no wallets and no sizes.",
+    q: "How is DOOMARKET private if it runs on a blockchain?",
+    a: "Deposits and withdrawals are on-chain, but trading on the bonding curve settles in DOOMARKET's internal ledger. The public only sees token-level data (price, market cap, holders) and an anonymous feed of buy/sell events, with no wallets and no sizes.",
   },
   {
     q: "What chain is it on?",
@@ -229,7 +229,7 @@ export function Footer() {
         <div className="flex items-center gap-3">
           <LogoMark />
           <div>
-            <div className="font-display font-extrabold">DARKBID</div>
+            <div className="font-display font-extrabold">DOOMARKET</div>
             <div className="text-xs text-white/45">Launch in the dark.</div>
           </div>
         </div>
@@ -243,10 +243,10 @@ export function Footer() {
           <Link href="/how-it-works" className="hover:text-white">
             How it works
           </Link>
-          <a href="#" className="hover:text-white" aria-label="DARKBID on X">
+          <a href="#" className="hover:text-white" aria-label="DOOMARKET on X">
             X
           </a>
-          <a href="#" className="hover:text-white" aria-label="DARKBID on Telegram">
+          <a href="#" className="hover:text-white" aria-label="DOOMARKET on Telegram">
             Telegram
           </a>
         </nav>
@@ -256,7 +256,7 @@ export function Footer() {
         </div>
       </div>
       <div className="mx-auto mt-10 max-w-6xl border-t border-white/[0.06] pt-6 text-[11px] leading-relaxed text-white/35">
-        Tokens launched on DARKBID are highly speculative. Nothing on this site is financial advice. © {new Date().getFullYear()} DARKBID.
+        Tokens launched on DOOMARKET are highly speculative. Nothing on this site is financial advice. © {new Date().getFullYear()} DOOMARKET.
       </div>
     </footer>
   );

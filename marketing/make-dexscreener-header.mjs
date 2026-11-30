@@ -33,7 +33,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
 <line x1="480" y1="392" x2="1440" y2="392" stroke="#2A2533" stroke-width="2"/>
 <text x="480" y="440" font-family="Avenir Next" font-weight="700" font-size="28" fill="#FFFFFF">doomarket.xyz</text>
 <g transform="translate(750 415) scale(1.25)"><path d="${xPath}" fill="#FFFFFF"/></g>
-<text x="793" y="440" font-family="Avenir Next" font-weight="700" font-size="28" fill="#FFFFFF">@doomarketxyzzz</text>
+<text x="793" y="440" font-family="Avenir Next" font-weight="700" font-size="28" fill="#FFFFFF">@doomarketxyzz</text>
 <g transform="translate(1250 420)"><rect width="22" height="22" rx="4" fill="#7C3AED"/><rect x="30" width="60" height="22" rx="4" fill="#A78BFA" opacity="0.8"/><rect x="98" width="40" height="22" rx="4" fill="#7C3AED" opacity="0.8"/></g>
 </svg>`;
 

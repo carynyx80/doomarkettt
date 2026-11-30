@@ -45,20 +45,31 @@ export const requireAdmin = (ctx: Ctx) => async (req: FastifyRequest, reply: Fas
 };
 
 export function authRoutes(app: FastifyInstance, ctx: Ctx) {
-  const domain = new URL(ctx.env.WEB_ORIGIN).host;
+  // WEB_ORIGIN may list several origins (comma-separated); SIWE must match one of them.
+  const domains = ctx.env.WEB_ORIGIN.split(",").map((o) => new URL(o.trim()).host);
+  const domainFor = (req: FastifyRequest) => {
+    const origin = req.headers.origin ?? req.headers.referer;
+    try {
+      const host = origin ? new URL(origin).host : null;
+      if (host && domains.includes(host)) return host;
+    } catch {
+      /* fall through */
+    }
+    return domains[0]!;
+  };
 
-  app.get("/auth/nonce", { config: { rateLimit: { max: 30, timeWindow: "1 minute" } } }, async () => {
+  app.get("/auth/nonce", { config: { rateLimit: { max: 30, timeWindow: "1 minute" } } }, async (req) => {
     const nonce = randomBytes(16).toString("hex");
     await ctx.db.authNonce.create({ data: { nonce, expiresAt: new Date(Date.now() + 10 * 60_000) } });
     await ctx.db.authNonce.deleteMany({ where: { expiresAt: { lt: new Date() } } });
-    return { nonce, domain, chainId: ctx.env.CHAIN_ID };
+    return { nonce, domain: domainFor(req), chainId: ctx.env.CHAIN_ID };
   });
 
   app.post("/auth/verify", { config: { rateLimit: { max: 20, timeWindow: "1 minute" } } }, async (req, reply) => {
     const body = siweVerifyBody.parse(req.body);
     const msg = parseSiweMessage(body.message);
     if (!msg.address || !msg.nonce) throw new HttpError(400, "malformed SIWE message");
-    const valid = validateSiweMessage({ message: msg, domain, time: new Date() });
+    const valid = !!msg.domain && domains.includes(msg.domain) && validateSiweMessage({ message: msg, domain: msg.domain, time: new Date() });
     if (!valid || msg.chainId !== ctx.env.CHAIN_ID) throw new HttpError(401, "SIWE message invalid for this domain/chain", "BAD_SIWE");
     const nonceRow = await ctx.db.authNonce.deleteMany({ where: { nonce: msg.nonce, expiresAt: { gt: new Date() } } });
     if (nonceRow.count !== 1) throw new HttpError(401, "nonce expired or reused", "BAD_NONCE");

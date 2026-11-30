@@ -1,46 +1,50 @@
 import type { Metadata } from "next";
-import { Coins, Lock, Sparkles, Vote } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
 import { PageHeader } from "@/components/content/PageHeader";
+import { ContractCard } from "@/components/content/ContractCard";
+import { DOOM_CA, DOOM_TICKER } from "@/lib/token";
+import { explorerAddr } from "@/lib/chain";
 
-export const metadata: Metadata = { title: "$DOOMARKET" };
+export const metadata: Metadata = { title: DOOM_TICKER };
 
-const IDEAS = [
-  { icon: Sparkles, title: "Fee discounts", body: "Explored: reduced launch and trade fees for holders." },
-  { icon: Lock, title: "Early access", body: "Explored: priority access to new privacy features and stealth tooling." },
-  { icon: Vote, title: "Governance", body: "Explored: a voice in platform parameters such as anti-sniper settings and graduation targets." },
+const FACTS = [
+  { label: "Network", value: "Elysium (chain 99901)" },
+  { label: "Ticker", value: "DOOM" },
+  { label: "Decimals", value: "18" },
+  { label: "Supply", value: "~1,000,000,000" },
 ];
 
 export default function DoomarketTokenPage() {
   return (
     <div className="mx-auto w-full max-w-4xl">
-      <PageHeader eyebrow="Coming soon" title={<>$DOOMARKET</>}>
-        The platform token for DOOMARKET is in development. No token has been issued yet — any token claiming to be $DOOMARKET today is not ours.
+      <PageHeader eyebrow="Live on Elysium" title={DOOM_TICKER}>
+        The Doomarket token, live on Elysium.
       </PageHeader>
 
-      <div className="relative mb-8 overflow-hidden rounded-3xl border border-purple/30 bg-ink-800 p-6 sm:mb-10 sm:p-10">
-        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-purple/40 blur-[90px]" />
-        <Coins className="relative h-10 w-10 text-purple-light" />
-        <p className="relative mt-4 max-w-xl font-display text-xl font-bold leading-snug sm:text-2xl">Utility first. Details when they&apos;re final.</p>
-        <p className="relative mt-3 max-w-xl text-sm leading-relaxed text-white/60">
-          We&apos;ll publish the full design — supply, distribution and utility — before anything goes live. Official announcements will only come through the links in our
-          footer and this page.
-        </p>
-      </div>
+      <ContractCard address={DOOM_CA} explorerHref={explorerAddr(DOOM_CA)} />
 
-      <h2 className="mb-3 font-display text-lg font-bold sm:mb-4 sm:text-xl">Utility under consideration</h2>
-      <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
-        {IDEAS.map((i) => (
-          <div key={i.title} className="rounded-2xl border border-white/[0.06] bg-ink-800 p-5">
-            <i.icon className="mb-3 h-5 w-5 text-purple-light" />
-            <h3 className="font-semibold">{i.title}</h3>
-            <p className="mt-1.5 text-sm text-white/55">{i.body}</p>
+      <h2 className="mb-3 font-display text-lg font-bold sm:mb-4 sm:text-xl">Token facts</h2>
+      <dl className="grid gap-3 min-[480px]:grid-cols-2 sm:gap-4">
+        {FACTS.map((f) => (
+          <div key={f.label} className="rounded-2xl border border-white/[0.06] bg-ink-800 p-5">
+            <dt className="text-xs font-bold uppercase tracking-[0.15em] text-white/45">{f.label}</dt>
+            <dd className="mt-1.5 break-words font-semibold">{f.value}</dd>
           </div>
         ))}
+      </dl>
+
+      <div className="mt-8 flex gap-3 rounded-2xl border border-white/[0.06] bg-ink-800 p-5 sm:mt-10">
+        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-purple-light" />
+        <div>
+          <h3 className="font-semibold">Verify the CA</h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-white/55">
+            Always check that the contract address matches the one on this page before buying. Scammers post fake contract addresses that look similar.
+          </p>
+        </div>
       </div>
 
-      <p className="mt-8 max-w-2xl sm:mt-10 text-xs leading-relaxed text-white/40">
-        This page is informational only. Plans may change or not happen. Nothing here is an offer, a solicitation, or a promise of value, returns or listings, and nothing here is
-        financial advice.
+      <p className="mt-8 max-w-2xl text-xs leading-relaxed text-white/40 sm:mt-10">
+        This page is informational only. Nothing here is an offer, a solicitation, or a promise of value, returns or listings, and nothing here is financial advice.
       </p>
     </div>
   );

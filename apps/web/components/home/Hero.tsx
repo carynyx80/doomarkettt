@@ -3,6 +3,7 @@
 import { motion, useAnimationFrame, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
+import { ContractAddress } from "./ContractAddress";
 import { EnterAppButton } from "./EnterAppButton";
 import { fakeAddr, rng, short } from "./fake";
 
@@ -244,6 +245,15 @@ export function Hero() {
             How it works
             <ArrowDown className="ml-1.5 h-4 w-4" aria-hidden="true" />
           </a>
+        </motion.div>
+
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.85, duration: 0.6 }}
+          className="mt-5 flex w-full justify-center sm:mt-6"
+        >
+          <ContractAddress variant="light" />
         </motion.div>
 
         {/* phones/tablets: chips as a tidy row under the CTAs instead of floating over the copy */}

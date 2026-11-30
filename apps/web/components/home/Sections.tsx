@@ -7,6 +7,8 @@ import { useId, useState } from "react";
 import { LogoMark } from "@/components/brand/LogoMark";
 import { XLink } from "@/components/brand/XLogo";
 import { cn } from "@/lib/cn";
+import { DOOM_TICKER } from "@/lib/token";
+import { ContractAddress } from "./ContractAddress";
 import { EnterAppButton } from "./EnterAppButton";
 
 function Reveal({ children, delay = 0, className, as = "div" }: { children: React.ReactNode; delay?: number; className?: string; as?: "div" | "li" }) {
@@ -38,7 +40,7 @@ export function HomeNav() {
             How it works
           </a>
           <a href="#token" className="inline-flex min-h-[44px] items-center hover:text-ink">
-            $DOOMARKET
+            $DOOM
           </a>
           <a href="#faq" className="inline-flex min-h-[44px] items-center hover:text-ink">
             FAQ
@@ -103,12 +105,17 @@ export function TokenSection() {
           />
           <div className="relative grid items-center gap-8 sm:gap-10 md:grid-cols-[1.3fr_1fr]">
             <div>
-              <span className="rounded-full border border-purple/40 bg-purple/15 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-purple-light">Coming soon</span>
-              <h2 className="mt-5 font-display text-[clamp(1.75rem,8.5vw,3.75rem)] font-black leading-none md:text-[clamp(2rem,4.6vw,3.75rem)] tracking-tight">$DOOMARKET</h2>
+              <span className="inline-flex items-center gap-2 rounded-full border border-purple/40 bg-purple/15 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-purple-light">
+                <span className="h-1.5 w-1.5 rounded-full bg-up" aria-hidden="true" />
+                Live on Elysium
+              </span>
+              <h2 className="mt-5 font-display text-[clamp(1.75rem,8.5vw,3.75rem)] font-black leading-none md:text-[clamp(2rem,4.6vw,3.75rem)] tracking-tight">{DOOM_TICKER}</h2>
               <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-white/60 sm:text-base">
-                The platform token is in development. We&apos;re exploring utility like fee discounts, early access to new privacy tools and a say in platform parameters.
-                Nothing has been issued yet. Details will be published here first.
+                {DOOM_TICKER} is the DOOMARKET token, live on Elysium. ~1B supply, 18 decimals. Always check the contract address below before you trade. Not financial advice.
               </p>
+              <div className="mt-6 max-w-full">
+                <ContractAddress variant="dark" />
+              </div>
               <Link
                 href="/doomarket"
                 className="mt-7 inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold hover:border-purple-light hover:text-purple-light"
@@ -120,7 +127,7 @@ export function TokenSection() {
               <div className="relative flex h-40 w-40 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-purple/50 to-transparent shadow-glow-lg sm:h-52 sm:w-52 lg:h-60 lg:w-60">
                 <div className="absolute inset-4 animate-[spin_24s_linear_infinite] rounded-full border border-dashed border-purple-light/30" />
                 <span className="font-display text-3xl font-black tracking-tight sm:text-4xl">
-                  DM<span className="text-purple-light">.</span>
+                  DOOM<span className="text-purple-light">.</span>
                 </span>
               </div>
             </div>

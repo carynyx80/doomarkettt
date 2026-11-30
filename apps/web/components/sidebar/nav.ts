@@ -17,7 +17,7 @@ export const NAV: NavItem[] = [
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
   { href: "/how-it-works", label: "How it works", icon: HelpCircle },
   { href: "/docs", label: "Docs", icon: BookOpen },
-  { href: "/doomarket", label: "$DOOMARKET", icon: Coins },
+  { href: "/doomarket", label: "$DOOM", icon: Coins },
   { href: "/admin", label: "Admin", icon: Shield, admin: true },
 ];
 

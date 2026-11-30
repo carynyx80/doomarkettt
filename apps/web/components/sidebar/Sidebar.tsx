@@ -15,6 +15,7 @@ import { useConfig, usePortfolio } from "@/lib/hooks";
 import { Logo } from "./Logo";
 import { NAV, isActive, type NavItem } from "./nav";
 import { WalletButton } from "./WalletButton";
+import { XLink } from "@/components/brand/XLogo";
 
 const STORAGE_KEY = "doomarket.sidebar.collapsed";
 const W_OPEN = 248;
@@ -103,6 +104,10 @@ function SidebarFooter({ collapsed }: { collapsed: boolean }) {
           </div>
         </div>
       )}
+      <XLink
+        showHandle={!collapsed}
+        className={cn("rounded-lg px-2 py-1.5 text-xs font-semibold text-white/50 hover:bg-white/[0.04] hover:text-white", collapsed && "justify-center")}
+      />
       <WalletButton collapsed={collapsed} />
       {mounted && isConnected && (
         <div className={cn("flex items-center gap-2 text-[11px] font-semibold", collapsed ? "justify-center" : "px-1")} title={onChain ? "Connected to Elysium" : "Wrong network"}>

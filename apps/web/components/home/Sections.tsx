@@ -5,6 +5,7 @@ import { ArrowDownToLine, ArrowUpFromLine, GraduationCap, Plus, Rocket } from "l
 import Link from "next/link";
 import { useId, useState } from "react";
 import { LogoMark } from "@/components/brand/LogoMark";
+import { XLink } from "@/components/brand/XLogo";
 import { cn } from "@/lib/cn";
 import { EnterAppButton } from "./EnterAppButton";
 
@@ -42,9 +43,12 @@ export function HomeNav() {
             FAQ
           </a>
         </nav>
-        <Link href="/app" className="rounded-full bg-ink px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-purple sm:text-sm">
-          Enter App
-        </Link>
+        <div className="flex items-center gap-2">
+          <XLink className="grid h-9 w-9 place-items-center rounded-full text-ink hover:bg-black/[0.06] hover:text-purple" />
+          <Link href="/app" className="rounded-full bg-ink px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-purple sm:text-sm">
+            Enter App
+          </Link>
+        </div>
       </div>
     </header>
   );
@@ -243,12 +247,7 @@ export function Footer() {
           <Link href="/how-it-works" className="hover:text-white">
             How it works
           </Link>
-          <a href="#" className="hover:text-white" aria-label="DOOMARKET on X">
-            X
-          </a>
-          <a href="#" className="hover:text-white" aria-label="DOOMARKET on Telegram">
-            Telegram
-          </a>
+          <XLink showHandle className="hover:text-white" />
         </nav>
         <div className="flex items-center gap-2 text-xs font-semibold text-white/45">
           <span className="h-1.5 w-1.5 rounded-full bg-purple-light" />

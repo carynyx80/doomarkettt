@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: "The private token launchpad on Elysium. Hidden buyers, zero snipers, stealth launches, auto-graduation to DEX.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   openGraph: { title: "DOOMARKET — Launch in the dark.", description: "The private token launchpad on Elysium.", type: "website" },
-  twitter: { card: "summary_large_image", title: "DOOMARKET — Launch in the dark." },
+  twitter: { card: "summary_large_image", title: "DOOMARKET — Launch in the dark.", site: "@doomarketxyzzz", creator: "@doomarketxyzzz" },
 };
 
 export const viewport: Viewport = {

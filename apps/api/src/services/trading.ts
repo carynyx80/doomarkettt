@@ -134,20 +134,34 @@ export async function executeTrade(ctx: Ctx, userId: string, tokenId: string, si
   return result;
 }
 
-export async function broadcastTick(ctx: Ctx, t: Token) {
+const pendingTicks = new Map<string, NodeJS.Timeout>();
+
+/**
+ * Public price tick. Deliberately carries NO volume (diffing per-trade volume would reveal
+ * exact trade sizes) and is coalesced per token to at most one tick per TICK_MS.
+ */
+export async function broadcastTick(ctx: Ctx, t: Token, opts: { immediate?: boolean } = {}) {
   if (!isLive(t) || t.hidden) return;
-  const s = curveOf(t);
-  const hypeUsd = await ctx.price.hypeUsd();
-  ctx.hub.publish("prices", {
-    id: t.id,
-    priceHype: spotPrice(s).toString(),
-    mcapHype: marketCapHype(s).toString(),
-    progressBps: t.status === "LIVE" ? Number(graduationProgressBps(s, hypeUsd, usdTarget(ctx.env.GRADUATION_MCAP_USD))) : 10_000,
-    holderCount: t.holderCount,
-    volumeHype: big(t.volumeHype).toString(),
-    status: t.status,
-  });
+  const publish = async () => {
+    pendingTicks.delete(t.id);
+    const fresh = await ctx.db.token.findUnique({ where: { id: t.id } }).catch(() => null);
+    if (!fresh || fresh.hidden) return;
+    const s = curveOf(fresh);
+    const hypeUsd = await ctx.price.hypeUsd();
+    ctx.hub.publish("prices", {
+      id: fresh.id,
+      priceHype: spotPrice(s).toString(),
+      mcapHype: marketCapHype(s).toString(),
+      progressBps: fresh.status === "LIVE" ? Number(graduationProgressBps(s, hypeUsd, usdTarget(ctx.env.GRADUATION_MCAP_USD))) : 10_000,
+      holderCount: fresh.holderCount,
+      status: fresh.status,
+    });
+  };
+  if (opts.immediate) return publish();
+  if (pendingTicks.has(t.id)) return;
+  pendingTicks.set(t.id, setTimeout(() => void publish().catch(() => undefined), TICK_MS));
 }
+export const TICK_MS = 1500;
 
 export async function launchToken(ctx: Ctx, userId: string, body: LaunchBody) {
   const settings = await getSettings(ctx.db, ctx.env);

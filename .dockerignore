@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/.next
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.vercel
+coverage
+*.log
+.pgdata*
+packages/token/cache
+packages/token/out
+packages/token/out-test

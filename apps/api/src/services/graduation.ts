@@ -40,7 +40,18 @@ export class GraduationWorker {
     }
   }
 
-  async run(tokenId: string) {
+  private inflight = new Map<string, Promise<void>>();
+
+  /** Runs (or joins an in-flight run of) the graduation for a token. */
+  run(tokenId: string): Promise<void> {
+    const existing = this.inflight.get(tokenId);
+    if (existing) return existing;
+    const p = this.runInner(tokenId).finally(() => this.inflight.delete(tokenId));
+    this.inflight.set(tokenId, p);
+    return p;
+  }
+
+  private async runInner(tokenId: string) {
     const { db } = this.ctx;
     let g = await db.graduation.findUniqueOrThrow({ where: { tokenId } });
     try {
@@ -130,6 +141,7 @@ export class GraduationWorker {
       case "FINALIZE": {
         const asset = tokenAsset(g.tokenId);
         await db.$transaction(async (tx) => {
+          await tx.$queryRaw`SELECT id FROM "Token" WHERE id = ${g.tokenId} FOR UPDATE`;
           const t = await tx.token.findUniqueOrThrow({ where: { id: g.tokenId } });
           if (t.status === "GRADUATED") return;
           // Raised HYPE and the reserve went into the pool; unsold curve tokens were burned.
@@ -148,7 +160,7 @@ export class GraduationWorker {
           });
         });
         const t = await db.token.findUniqueOrThrow({ where: { id: g.tokenId } });
-        await broadcastTick(this.ctx, t);
+        await broadcastTick(this.ctx, t, { immediate: true });
         this.ctx.log.info({ tokenId: g.tokenId, contract: g.tokenAddress }, "token graduated");
         return save({});
       }

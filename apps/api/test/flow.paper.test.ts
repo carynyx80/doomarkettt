@@ -62,7 +62,7 @@ describe("paper mode end-to-end + privacy", () => {
   });
 
   it("3 wallets buy privately and one sells", async () => {
-    for (const [u, amt] of [[u1, "40"], [u2, "60"], [u3, "25"]] as const) {
+    for (const [u, amt] of [[u1, "40.123456789"], [u2, "60.987654321"], [u3, "25.555555555"]] as const) {
       const q = (await req(A(u), "GET", `/tokens/${tokenId}/quote?side=buy&amount=${parseUnits(amt)}`)).json();
       const minOut = (BigInt(q.out) * 99n) / 100n;
       const r = await req(A(u), "POST", `/tokens/${tokenId}/trade`, { side: "buy", amount: parseUnits(amt).toString(), minOut: minOut.toString() });
@@ -134,6 +134,13 @@ describe("paper mode end-to-end + privacy", () => {
     expect((await reconcile(ctx)).ok).toBe(true);
   });
 
+  it("PRIVACY: price ticks never carry volume or sizes", async () => {
+    await new Promise((r) => setTimeout(r, 1700)); // let coalesced ticks flush
+    const ticks = wsSeen.filter((m) => m.channel === "prices").map((m) => JSON.parse(m.data).data);
+    expect(ticks.length).toBeGreaterThan(0);
+    for (const t of ticks) expect(Object.keys(t).sort()).toEqual(["holderCount", "id", "mcapHype", "priceHype", "progressBps", "status"]);
+  });
+
   it("PRIVACY: no API or websocket response leaks another user's wallet, size or balance", async () => {
     const users = [C(), A(u1), A(u2), A(u3)];
     // balances per user (private)
@@ -142,6 +149,9 @@ describe("paper mode end-to-end + privacy", () => {
       for (const a of accts) if (BigInt(a.balance.toFixed(0)) > 0n) (sizes[u] ??= []).push(a.balance.toFixed(0));
     }
     const checksum = (a: string) => [a, a.toLowerCase(), a.slice(2), a.slice(2).toUpperCase()];
+    // addresses: substring match; amounts: exact JSON string value match ("123...")
+    const leaks = (body: string, secret: string) =>
+      /^\d+$/.test(secret) ? body.includes(`"${secret}"`) : body.toLowerCase().includes(secret.toLowerCase());
     const secretsOf = (u: string) => [...checksum(u), ...(sizes[u] ?? [])].filter((s) => s.length >= 8);
 
     let checked = 0;
@@ -150,7 +160,7 @@ describe("paper mode end-to-end + privacy", () => {
         if (other === r.viewer) continue;
         for (const secret of secretsOf(other)) {
           checked++;
-          expect(r.body.toLowerCase().includes(secret.toLowerCase()), `${r.viewer} saw ${other}'s data at ${r.url}`).toBe(false);
+          expect(leaks(r.body, secret), `${r.viewer} saw ${other}'s data (${secret}) at ${r.url}`).toBe(false);
         }
       }
       if (r.viewer === "public") expect(r.body).not.toMatch(/"(address|wallet|userId|balance|tokenAmount|hypeAmount)"/);
@@ -159,7 +169,7 @@ describe("paper mode end-to-end + privacy", () => {
       const owner = m.channel.startsWith("account:") ? m.channel.slice(8) : null;
       for (const other of users) {
         if (other === owner) continue;
-        for (const secret of secretsOf(other)) expect(m.data.toLowerCase().includes(secret.toLowerCase()), `ws ${m.channel} leaked ${other}`).toBe(false);
+        for (const secret of secretsOf(other)) expect(leaks(m.data, secret), `ws ${m.channel} leaked ${other}`).toBe(false);
       }
     }
     expect(checked).toBeGreaterThan(100);

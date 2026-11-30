@@ -22,6 +22,14 @@ body {
   @apply bg-paper font-sans text-ink antialiased;
 }
 
+@layer base {
+  /* Fallback keyboard focus ring; components with their own ring use outline-none. */
+  :focus-visible {
+    outline: 2px solid var(--purple-light);
+    outline-offset: 2px;
+  }
+}
+
 ::selection {
   background: rgba(124, 58, 237, 0.3);
 }
@@ -39,12 +47,54 @@ body {
   .text-balance {
     text-wrap: balance;
   }
+  /* Horizontal scroller with soft edge fades (used by ui/Tabs). Toggle with data-fade-start / data-fade-end. */
+  .fade-x {
+    --fade: 20px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent 100%);
+  }
+  .fade-x[data-fade-start="true"] {
+    --fade-l: var(--fade);
+  }
+  .fade-x[data-fade-end="true"] {
+    --fade-r: var(--fade);
+  }
+  /* Standard page container for app pages: max 1280px, centered. Gutters come from <main>. */
+  .app-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 /* Dark app surfaces */
 .app-dark {
   @apply bg-ink text-white;
   color-scheme: dark;
+}
+/* App shell layout vars (see app/(app)/layout.tsx) */
+.app-shell {
+  --app-topbar-h: 3.5rem;
+  --app-bottomnav-h: calc(4rem + env(safe-area-inset-bottom, 0px));
+  --app-gutter: 1rem;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 640px) {
+  .app-shell {
+    --app-gutter: 1.5rem;
+  }
+}
+@media (min-width: 768px) {
+  .app-shell {
+    --app-topbar-h: 0px;
+    --app-bottomnav-h: 0px;
+  }
+}
+@media (min-width: 1024px) {
+  .app-shell {
+    --app-gutter: 2rem;
+  }
 }
 .app-dark ::-webkit-scrollbar {
   width: 8px;

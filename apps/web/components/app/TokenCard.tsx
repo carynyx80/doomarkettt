@@ -52,11 +52,12 @@ export const TokenCard = memo(function TokenCard({ t, hypeUsd, index = 0 }: { t:
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: Math.min(index, 12) * 0.03, type: "spring", stiffness: 300, damping: 30 }}
+      className="h-full"
     >
       <Link
         href={`/token/${t.id}`}
         className={cn(
-          "group relative block overflow-hidden rounded-2xl border border-white/[0.06] bg-ink-800 p-4 transition duration-300",
+          "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-ink-800 p-4 transition duration-300 active:scale-[0.99]",
           "hover:-translate-y-0.5 hover:border-purple/40 hover:shadow-[0_10px_40px_-10px_rgba(124,58,237,0.45)]",
           flash && "border-purple/50",
         )}
@@ -65,18 +66,18 @@ export const TokenCard = memo(function TokenCard({ t, hypeUsd, index = 0 }: { t:
         <div className="flex items-start gap-3">
           <TokenAvatar src={t.imageUrl} ticker={t.ticker} size={48} className="shrink-0" />
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <p className="truncate font-semibold text-white">{t.name}</p>
+            <div className="flex min-w-0 items-center gap-2">
+              <p className="min-w-0 truncate font-semibold text-white">{t.name}</p>
               {t.status !== "LIVE" && <StatusChip status={t.status} />}
             </div>
-            <p className="truncate text-xs text-white/45">
+            <p className="mt-0.5 truncate text-xs text-white/45">
               <span className="font-mono text-purple-light">${t.ticker}</span> · {t.creator} · {timeAgo(t.liveAt)}
             </p>
           </div>
-          <Change bps={t.change24hBps} className="shrink-0 text-xs" />
+          <Change bps={t.change24hBps} className="shrink-0 rounded-md bg-white/[0.03] px-1.5 py-0.5 text-xs" />
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5">
+        <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5">
           <Stat label="Price" value={<span className={cn("transition-colors", flash && "text-purple-light")}>{fmtPrice(t.priceHype)}</span>} />
           <Stat label="Mcap" value={fmtMcap(t, hypeUsd)} />
           <Stat label="24h vol" value={`${fmtHype(t.volume24hHype, 2)} HYPE`} />
@@ -91,7 +92,7 @@ export const TokenCard = memo(function TokenCard({ t, hypeUsd, index = 0 }: { t:
           />
         </div>
 
-        <div className="mt-4">
+        <div className="mt-auto pt-4">
           <div className="mb-1.5 flex justify-between text-[11px] text-white/40">
             <span>{t.status === "GRADUATED" ? "Graduated" : t.status === "GRADUATING" ? "Graduating…" : "Bonding curve"}</span>
             <span className="font-mono tabular-nums">{(t.progressBps / 100).toFixed(1)}%</span>
@@ -114,9 +115,9 @@ function Stat({ label, value }: { label: string; value: React.ReactNode }) {
 
 export function TokenCardSkeleton() {
   return (
-    <div className="rounded-2xl border border-white/[0.06] bg-ink-800 p-4">
+    <div className="flex h-full flex-col rounded-2xl border border-white/[0.06] bg-ink-800 p-4" aria-hidden="true">
       <div className="flex items-center gap-3">
-        <Skeleton className="h-12 w-12 rounded-full" />
+        <Skeleton className="h-12 w-12 shrink-0 rounded-full" />
         <div className="flex-1 space-y-2">
           <Skeleton className="h-4 w-2/3" />
           <Skeleton className="h-3 w-1/2" />

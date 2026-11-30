@@ -95,11 +95,23 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
 
 export default function DocsPage() {
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto w-full max-w-5xl">
       <PageHeader eyebrow="Docs" title="Documentation">
         Everything you need to launch, trade and withdraw on DOOMARKET.
       </PageHeader>
-      <div className="grid gap-10 lg:grid-cols-[200px_1fr]">
+      {/* mobile: horizontal section jump list */}
+      <nav aria-label="Docs sections" className="sticky top-[var(--app-topbar-h,0px)] z-10 -mx-[var(--app-gutter,16px)] mb-6 border-b border-white/[0.04] bg-ink/85 backdrop-blur-md lg:hidden">
+        <ul className="no-scrollbar flex gap-1.5 overflow-x-auto px-[var(--app-gutter,16px)] py-2.5">
+          {SECTIONS.map((s) => (
+            <li key={s.id} className="shrink-0">
+              <a href={`#${s.id}`} className="inline-flex min-h-[36px] items-center whitespace-nowrap rounded-full border border-white/[0.08] px-3 text-xs text-white/60 hover:border-purple/50 hover:text-white">
+                {s.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className="grid gap-10 lg:grid-cols-[200px_minmax(0,1fr)]">
         <nav className="hidden lg:block" aria-label="Docs sections">
           <ul className="sticky top-6 space-y-1 text-sm">
             {SECTIONS.map((s) => (
@@ -111,10 +123,10 @@ export default function DocsPage() {
             ))}
           </ul>
         </nav>
-        <div className="space-y-10">
+        <div className="min-w-0 space-y-8 sm:space-y-10">
           {SECTIONS.map((s) => (
-            <section key={s.id} id={s.id} className="scroll-mt-20">
-              <h2 className="mb-3 font-display text-xl font-bold">{s.title}</h2>
+            <section key={s.id} id={s.id} className="scroll-mt-[calc(var(--app-topbar-h,0px)+72px)] lg:scroll-mt-8">
+              <h2 className="mb-2.5 font-display text-lg font-bold sm:mb-3 sm:text-xl">{s.title}</h2>
               <div className="max-w-2xl text-[15px] leading-relaxed text-white/65">{s.body}</div>
             </section>
           ))}

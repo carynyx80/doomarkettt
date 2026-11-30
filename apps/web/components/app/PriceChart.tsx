@@ -107,15 +107,17 @@ export function PriceChart({ tokenId, livePrice }: { tokenId: string; livePrice?
 
   return (
     <div className="relative">
-      <div className="mb-3 flex items-center justify-between">
-        <span className="text-xs uppercase tracking-[0.2em] text-white/40">Price · HYPE</span>
-        <div className="flex gap-1 rounded-lg border border-white/5 bg-white/[0.02] p-0.5">
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <span className="hidden text-xs uppercase tracking-[0.2em] text-white/40 sm:inline">Price · HYPE</span>
+        <div role="tablist" aria-label="Chart interval" className="grid w-full grid-cols-5 gap-1 rounded-lg border border-white/5 bg-white/[0.02] p-0.5 sm:flex sm:w-auto">
           {INTERVALS.map((i) => (
             <button
               key={i.v}
+              role="tab"
+              aria-selected={interval === i.v}
               onClick={() => setInterval_(i.v)}
               className={cn(
-                "rounded-md px-2.5 py-1 font-mono text-xs tabular-nums transition",
+                "h-10 rounded-md font-mono text-xs tabular-nums transition sm:h-7 sm:px-2.5",
                 interval === i.v ? "bg-purple text-white shadow-[0_0_16px_rgba(124,58,237,0.35)]" : "text-white/50 hover:text-white",
               )}
             >
@@ -124,9 +126,9 @@ export function PriceChart({ tokenId, livePrice }: { tokenId: string; livePrice?
           ))}
         </div>
       </div>
-      <div ref={box} className="h-[300px] w-full sm:h-[380px]" />
+      <div ref={box} className="h-[300px] w-full sm:h-[360px] xl:h-[400px]" />
       {(q.isLoading || empty) && (
-        <div className="pointer-events-none absolute inset-0 top-10 flex items-center justify-center text-sm text-white/40">
+        <div className="pointer-events-none absolute inset-0 top-12 flex items-center justify-center text-sm text-white/40">
           {q.isLoading ? <span className="animate-pulse">Decrypting chart…</span> : "No trades yet. Be the first."}
         </div>
       )}

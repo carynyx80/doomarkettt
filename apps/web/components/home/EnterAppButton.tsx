@@ -57,7 +57,7 @@ export function EnterAppButton({ className, label = "Enter App", size = "lg" }: 
                   transition={{ delay: 0.35, duration: 0.3 }}
                 >
                   <span className="font-display text-2xl font-black tracking-tight text-white sm:text-4xl">
-                    DARK<span className="text-purple-light">BID</span>
+                    DOOMARKET<span className="text-purple-light">.</span>
                   </span>
                 </motion.div>
               </motion.div>

@@ -37,7 +37,7 @@ export function StatsStrip() {
       node: (
         <>
           <CountUp to={volHype} format={compact} />
-          <span className="ml-2 text-[0.45em] font-bold text-black/40">HYPE</span>
+          <span className="ml-1 text-[0.45em] font-bold text-black/40 sm:ml-2">HYPE</span>
         </>
       ),
       sub: volUsd > 0 ? `≈ $${compact(volUsd)}` : undefined,
@@ -47,18 +47,18 @@ export function StatsStrip() {
 
   return (
     <section aria-label="Live platform stats" className="relative z-10 border-y border-black/[0.06] bg-paper-off">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-black/[0.06] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <div className="mx-auto grid max-w-6xl grid-cols-3 divide-x divide-black/[0.06] sm:px-6">
         {items.map((it) => (
-          <div key={it.label} className="flex flex-col items-center px-6 py-8 text-center sm:py-10">
-            <div className="font-display text-4xl font-black tabular tracking-tight text-ink sm:text-5xl">{it.node}</div>
-            <div className="mt-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-black/45">
-              <span className="relative flex h-1.5 w-1.5">
+          <div key={it.label} className="flex min-w-0 flex-col items-center justify-start px-2 py-6 text-center sm:px-6 sm:py-10">
+            <div className="whitespace-nowrap font-display text-[1.6rem] font-black leading-none tabular tracking-tight text-ink sm:text-4xl lg:text-5xl">{it.node}</div>
+            <div className="mt-2.5 flex items-start justify-center gap-1.5 text-[10px] font-bold uppercase leading-tight tracking-[0.12em] text-black/45 sm:mt-3 sm:items-center sm:gap-2 sm:text-xs sm:tracking-[0.18em]">
+              <span className="relative mt-[3px] hidden h-1.5 w-1.5 shrink-0 sm:mt-0 sm:flex">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-purple opacity-60" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-purple" />
               </span>
               {it.label}
             </div>
-            {it.sub && <div className="mt-1 font-mono text-xs text-black/40">{it.sub}</div>}
+            {it.sub && <div className="mt-1 font-mono text-[11px] text-black/40 sm:text-xs">{it.sub}</div>}
           </div>
         ))}
       </div>

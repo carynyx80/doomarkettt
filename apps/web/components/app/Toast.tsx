@@ -21,7 +21,7 @@ export function useToasts() {
     [dismiss],
   );
   const toasts = (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[80] flex flex-col items-center gap-2 px-4 sm:bottom-6 sm:right-6 sm:left-auto sm:items-end">
+    <div className="pointer-events-none fixed inset-x-0 top-[calc(env(safe-area-inset-top)+64px)] z-[110] flex flex-col items-center gap-2 px-4 md:bottom-6 md:left-auto md:right-6 md:top-auto md:items-end">
       <AnimatePresence initial={false}>
         {items.map((t) => (
           <motion.div
@@ -42,7 +42,7 @@ export function useToasts() {
               <p className="text-sm font-medium text-white">{t.title}</p>
               {t.body && <p className="mt-0.5 break-words text-xs text-white/55">{t.body}</p>}
             </div>
-            <button onClick={() => dismiss(t.id)} className="text-white/40 hover:text-white" aria-label="Dismiss">
+            <button onClick={() => dismiss(t.id)} className="-m-2 flex h-9 w-9 shrink-0 items-center justify-center text-white/40 hover:text-white" aria-label="Dismiss">
               <X className="h-4 w-4" />
             </button>
           </motion.div>

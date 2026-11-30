@@ -19,14 +19,39 @@ import type { ToastKind } from "./Toast";
 
 const SLIPPAGES = [50, 100, 200, 500];
 
-export function TradePanel({ token, toast }: { token: PublicToken; toast: (k: ToastKind, title: string, body?: string) => void }) {
+export function TradePanel({
+  token,
+  toast,
+  side: sideProp,
+  onSideChange,
+  onBusyChange,
+  onFilled,
+  variant = "card",
+}: {
+  token: PublicToken;
+  toast: (k: ToastKind, title: string, body?: string) => void;
+  /** Controlled side (optional). */
+  side?: "buy" | "sell";
+  onSideChange?: (s: "buy" | "sell") => void;
+  /** Fires when an order starts/stops being in flight. */
+  onBusyChange?: (busy: boolean) => void;
+  /** Fires after a successful fill. */
+  onFilled?: () => void;
+  /** "sheet" drops the card chrome when rendered inside a BottomSheet. */
+  variant?: "card" | "sheet";
+}) {
   const { status } = useAuth();
   const authed = status === "authed";
   const qc = useQueryClient();
   const cfg = useConfig();
   const pf = usePortfolio();
 
-  const [side, setSide] = useState<"buy" | "sell">("buy");
+  const [sideState, setSideState] = useState<"buy" | "sell">(sideProp ?? "buy");
+  const side = sideProp ?? sideState;
+  const setSide = (s: "buy" | "sell") => {
+    setSideState(s);
+    onSideChange?.(s);
+  };
   const [amount, setAmount] = useState("");
   const [slip, setSlip] = useState(100);
   const [custom, setCustom] = useState("");
@@ -83,6 +108,7 @@ export function TradePanel({ token, toast }: { token: PublicToken; toast: (k: To
       void qc.invalidateQueries({ queryKey: ["my-trades", token.id] });
       void qc.invalidateQueries({ queryKey: ["token", token.id] });
       void qc.invalidateQueries({ queryKey: ["candles", token.id] });
+      onFilled?.();
     },
     onError: (e) => {
       const msg = e instanceof ApiError && e.code === "SLIPPAGE" ? "Price moved beyond your slippage. Try again or raise slippage." : errMsg(e);
@@ -114,9 +140,13 @@ export function TradePanel({ token, toast }: { token: PublicToken; toast: (k: To
               : null;
 
   const slipOptions = useMemo(() => SLIPPAGES, []);
+  const busy = trade.isPending;
+  useEffect(() => {
+    onBusyChange?.(busy);
+  }, [busy]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/[0.06] bg-ink-800 p-4 sm:p-5">
+    <div className={cn("relative overflow-hidden", variant === "card" ? "rounded-2xl border border-white/[0.06] bg-ink-800 p-4 sm:p-5" : "rounded-2xl pb-1")}>
       <SealingOverlay show={trade.isPending} />
 
       {/* side switch */}
@@ -128,7 +158,7 @@ export function TradePanel({ token, toast }: { token: PublicToken; toast: (k: To
               setSide(s);
               setAmount("");
             }}
-            className={cn("relative z-10 rounded-lg py-2 text-sm font-semibold capitalize transition", side === s ? "text-white" : "text-white/45 hover:text-white/80")}
+            className={cn("relative z-10 h-11 rounded-lg text-sm font-semibold capitalize transition sm:h-9", side === s ? "text-white" : "text-white/45 hover:text-white/80")}
           >
             {side === s && <motion.span layoutId="trade-side" className="absolute inset-0 -z-10 rounded-lg bg-purple shadow-glow" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
             {s}
@@ -140,7 +170,7 @@ export function TradePanel({ token, toast }: { token: PublicToken; toast: (k: To
       <div className="rounded-xl border border-white/[0.08] bg-ink p-3 focus-within:border-purple/60">
         <div className="mb-1 flex items-center justify-between text-[11px] text-white/40">
           <span>{side === "buy" ? "You pay" : "You sell"}</span>
-          <span className="flex items-center gap-1">
+          <span className="flex min-w-0 items-center gap-1">
             Balance:{" "}
             {authed && balance !== null ? (
               <Redacted reveal value={side === "buy" ? `${fmtHype(balance)} HYPE` : `${fmtTokens(balance)} ${token.ticker}`} className="text-white/70" />
@@ -155,6 +185,9 @@ export function TradePanel({ token, toast }: { token: PublicToken; toast: (k: To
             onChange={(e) => setAmount(cleanDecimal(e.target.value))}
             inputMode="decimal"
             placeholder="0.0"
+            aria-label={side === "buy" ? "Amount of HYPE to pay" : `Amount of ${token.ticker} to sell`}
+            enterKeyHint="done"
+            autoComplete="off"
             className="min-w-0 flex-1 bg-transparent font-mono text-2xl tabular-nums text-white placeholder:text-white/20 outline-none"
           />
           <span className="shrink-0 rounded-lg bg-white/[0.05] px-2 py-1 font-mono text-xs text-white/70">{side === "buy" ? "HYPE" : `$${token.ticker}`}</span>
@@ -165,7 +198,7 @@ export function TradePanel({ token, toast }: { token: PublicToken; toast: (k: To
               key={p}
               disabled={!authed || balance === null || balance === 0n}
               onClick={() => setPct(p)}
-              className="rounded-lg border border-white/[0.06] py-1 font-mono text-[11px] text-white/55 transition hover:border-purple/50 hover:text-white disabled:opacity-30"
+              className="h-11 rounded-lg border border-white/[0.06] font-mono text-xs tabular-nums text-white/55 transition hover:border-purple/50 hover:text-white active:bg-white/[0.04] disabled:opacity-30 sm:h-8 sm:text-[11px]"
             >
               {p === 100 ? "MAX" : `${p}%`}
             </button>
@@ -175,7 +208,8 @@ export function TradePanel({ token, toast }: { token: PublicToken; toast: (k: To
 
       {/* slippage */}
       <div className="mt-3">
-        <button onClick={() => setShowSlip((v) => !v)} className="flex w-full items-center justify-between text-xs text-white/50 hover:text-white/80">
+        <button onClick={() => setShowSlip((v) => !v)} aria-expanded={showSlip}
+          className="flex min-h-[44px] w-full items-center justify-between text-xs text-white/50 hover:text-white/80 sm:min-h-0">
           <span className="flex items-center gap-1.5">
             <Settings2 className="h-3.5 w-3.5" /> Max slippage
           </span>
@@ -184,7 +218,7 @@ export function TradePanel({ token, toast }: { token: PublicToken; toast: (k: To
         <AnimatePresence initial={false}>
           {showSlip && (
             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-              <div className="mt-2 flex gap-1.5">
+              <div className="mt-2 grid grid-cols-6 gap-1.5">
                 {slipOptions.map((s) => (
                   <button
                     key={s}
@@ -193,14 +227,14 @@ export function TradePanel({ token, toast }: { token: PublicToken; toast: (k: To
                       setCustom("");
                     }}
                     className={cn(
-                      "flex-1 rounded-lg border py-1.5 font-mono text-xs transition",
+                      "h-11 rounded-lg border font-mono text-xs tabular-nums transition sm:h-8",
                       slip === s && !custom ? "border-purple bg-purple/20 text-white" : "border-white/[0.06] text-white/55 hover:text-white",
                     )}
                   >
                     {s / 100}%
                   </button>
                 ))}
-                <div className={cn("flex flex-1 items-center rounded-lg border px-2", custom ? "border-purple bg-purple/20" : "border-white/[0.06]")}>
+                <div className={cn("col-span-2 flex min-w-0 items-center rounded-lg border px-2", custom ? "border-purple bg-purple/20" : "border-white/[0.06]")}>
                   <input
                     value={custom}
                     onChange={(e) => {
@@ -211,7 +245,8 @@ export function TradePanel({ token, toast }: { token: PublicToken; toast: (k: To
                     }}
                     placeholder="Custom"
                     inputMode="decimal"
-                    className="w-full min-w-0 bg-transparent py-1.5 font-mono text-xs text-white placeholder:text-white/30 outline-none"
+                    aria-label="Custom slippage percent"
+                    className="h-11 w-full min-w-0 bg-transparent font-mono text-base text-white placeholder:text-white/30 outline-none sm:h-8 sm:text-xs"
                   />
                   <span className="text-xs text-white/40">%</span>
                 </div>

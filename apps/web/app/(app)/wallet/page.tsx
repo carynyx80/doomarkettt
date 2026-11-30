@@ -32,6 +32,9 @@ function WalletInner() {
   return (
     <div className="space-y-4">
       <Tabs<Tab>
+        fullWidth
+        aria-label="Wallet action"
+        className="sm:max-w-xs"
         value={tab}
         onChange={(v) => {
           setTab(v);

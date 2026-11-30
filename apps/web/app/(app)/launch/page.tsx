@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
-import { EyeOff, ImagePlus, Loader2, Rocket, Trash2 } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown, Eye, EyeOff, ImagePlus, Loader2, Rocket, Trash2 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { api, uploadImage } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -84,6 +84,7 @@ export default function LaunchPage() {
   const [imgErr, setImgErr] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [phase, setPhase] = useState("");
+  const [showPreview, setShowPreview] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((x) => ({ ...x, [k]: v }));
@@ -158,16 +159,119 @@ export default function LaunchPage() {
   const minStealth = localInput(new Date(Date.now() + 5 * 60_000));
   const maxStealth = localInput(new Date(Date.now() + 7 * 86_400_000 - 60_000));
 
+  const previewCard = (
+    <motion.div layout className="relative overflow-hidden rounded-2xl border border-purple/30 bg-ink-800 p-4 shadow-[0_10px_40px_-10px_rgba(124,58,237,0.45)]">
+      <div className="flex items-start gap-3">
+        {preview ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={preview} alt="" className="h-12 w-12 shrink-0 rounded-full object-cover" />
+        ) : (
+          <TokenAvatar ticker={f.ticker || "?"} size={48} className="shrink-0" />
+        )}
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-semibold text-white">{f.name.trim() || "Your token"}</p>
+          <p className="truncate text-xs text-white/45">
+            <span className="font-mono text-purple-light">${f.ticker || "TICKER"}</span> · {f.showX && me?.xHandle ? `@${me.xHandle}` : me?.handle ?? "Shade #????"}
+          </p>
+        </div>
+        {f.stealth && <EyeOff className="h-4 w-4 shrink-0 text-purple-light" />}
+      </div>
+      {f.description && <p className="mt-3 line-clamp-3 break-words text-xs text-white/55">{f.description}</p>}
+      <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.16em] text-white/35">Holders</p>
+          <p className="font-mono tabular-nums text-white">{devBuyWei > 0n ? 1 : 0}</p>
+        </div>
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.16em] text-white/35">Dev buy</p>
+          <Redacted value="000000" className="text-white/30" />
+        </div>
+      </div>
+      <div className="mt-4">
+        <ProgressBar bps={0} />
+      </div>
+    </motion.div>
+  );
+
+  const costs = (
+    <div className="space-y-2 text-sm">
+      <div className="flex justify-between gap-3">
+        <span className="text-white/50">Launch fee</span>
+        <span className="font-mono tabular-nums text-white">{cfg.data ? `${cfg.data.launchFeeHype} HYPE` : "…"}</span>
+      </div>
+      {devBuyWei > 0n && (
+        <div className="flex justify-between gap-3">
+          <span className="text-white/50">Dev buy</span>
+          <span className="truncate font-mono tabular-nums text-white">{fmtHype(devBuyWei)} HYPE</span>
+        </div>
+      )}
+      <div className="flex justify-between gap-3 border-t border-white/5 pt-2">
+        <span className="text-white/70">Total</span>
+        <span className="truncate font-mono tabular-nums text-white">{total !== null ? `${fmtHype(total)} HYPE` : "…"}</span>
+      </div>
+      {cfg.data && (
+        <p className="pt-1 text-[11px] text-white/35">
+          Trade fee {(cfg.data.tradeFeeBps + cfg.data.creatorFeeBps) / 100}% · you earn {cfg.data.creatorFeeBps / 100}% of every trade as creator.
+        </p>
+      )}
+      {status === "authed" && hypeBal !== null && (
+        <p className={cn("text-[11px]", insufficient ? "text-amber-300" : "text-white/35")}>
+          Your balance: <Redacted reveal value={`${fmtHype(hypeBal)} HYPE`} />
+        </p>
+      )}
+    </div>
+  );
+
+  const submitBtn =
+    status !== "authed" ? (
+      <SignInButton full className="h-12" />
+    ) : (
+      <button
+        type="submit"
+        disabled={submitting || paused || insufficient}
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-purple px-3 text-sm font-semibold text-white shadow-glow transition hover:shadow-glow-lg active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-white/[0.06] disabled:text-white/40 disabled:shadow-none"
+      >
+        {submitting ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : <Rocket className="h-4 w-4 shrink-0" />}
+        <span className="truncate">{paused ? "Launches are paused" : insufficient ? "Insufficient HYPE" : f.stealth ? "Seal stealth launch" : "Launch token"}</span>
+      </button>
+    );
+
   return (
     <div className="mx-auto w-full max-w-6xl">
       <PageTitle title="Launch" sub="Fair launch on a bonding curve. No presale, no team allocation. Graduates to the Elysium DEX when the curve fills." />
 
-      <form onSubmit={submit} className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="space-y-4">
+      <form onSubmit={submit} className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="min-w-0 space-y-4">
+          {/* mobile: collapsible live preview */}
+          <div className="lg:hidden">
+            <button
+              type="button"
+              onClick={() => setShowPreview((v) => !v)}
+              aria-expanded={showPreview}
+              className="flex min-h-[52px] w-full items-center gap-3 rounded-2xl border border-white/[0.06] bg-ink-800 px-4 py-2.5 text-left"
+            >
+              <Eye className="h-4 w-4 shrink-0 text-purple-light" />
+              <span className="min-w-0 flex-1 truncate text-sm text-white">
+                Live preview
+                <span className="ml-2 font-mono text-xs text-white/40">
+                  {f.name.trim() || "Your token"} · ${f.ticker || "TICKER"}
+                </span>
+              </span>
+              <ChevronDown className={cn("h-4 w-4 shrink-0 text-white/50 transition-transform", showPreview && "rotate-180")} />
+            </button>
+            <AnimatePresence initial={false}>
+              {showPreview && (
+                <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+                  <div className="pt-3">{previewCard}</div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
           <Panel title="Token">
             <div className="flex flex-col gap-5 sm:flex-row">
               {/* image */}
-              <div className="shrink-0">
+              <div className="flex shrink-0 items-center gap-4 sm:block">
                 <input ref={fileRef} type="file" accept={IMG_TYPES.join(",")} className="hidden" onChange={(e) => pickFile(e.target.files?.[0])} />
                 <button
                   type="button"
@@ -178,7 +282,7 @@ export default function LaunchPage() {
                     pickFile(e.dataTransfer.files?.[0]);
                   }}
                   className={cn(
-                    "group relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-2xl border border-dashed transition",
+                    "group relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-dashed transition sm:h-32 sm:w-32",
                     preview ? "border-purple/40" : "border-white/15 hover:border-purple/60 hover:bg-purple/5",
                   )}
                 >
@@ -191,13 +295,15 @@ export default function LaunchPage() {
                     </span>
                   )}
                 </button>
-                {file && (
-                  <button type="button" onClick={() => setFile(null)} className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-white/40 hover:text-white">
-                    <Trash2 className="h-3 w-3" /> Remove
-                  </button>
-                )}
-                {imgErr && <p className="mt-1 text-[11px] text-red-300">{imgErr}</p>}
-                {!file && !imgErr && <p className="mt-1.5 text-[11px] text-white/30">≤2MB · png/jpg/webp/gif</p>}
+                <div className="min-w-0">
+                  {file && (
+                    <button type="button" onClick={() => setFile(null)} className="inline-flex min-h-[40px] items-center gap-1 text-xs text-white/40 hover:text-white sm:mt-1 sm:min-h-0 sm:text-[11px]">
+                      <Trash2 className="h-3 w-3" /> Remove
+                    </button>
+                  )}
+                  {imgErr && <p className="text-[11px] text-red-300 sm:mt-1">{imgErr}</p>}
+                  {!file && !imgErr && <p className="text-[11px] text-white/30 sm:mt-1.5">≤2MB · png/jpg/webp/gif</p>}
+                </div>
               </div>
 
               <div className="grid flex-1 gap-4 sm:grid-cols-[1fr_160px]">
@@ -301,86 +407,34 @@ export default function LaunchPage() {
           </Panel>
         </div>
 
-        {/* preview + submit */}
-        <div className="lg:sticky lg:top-4 lg:self-start">
+        {/* desktop: sticky preview + submit */}
+        <div className="hidden lg:sticky lg:top-6 lg:block lg:self-start">
           <div className="relative space-y-4 overflow-hidden rounded-2xl">
             <SealingOverlay show={submitting} label={phase} />
             <div className="text-[11px] uppercase tracking-[0.2em] text-white/35">Live preview</div>
-            <motion.div layout className="relative overflow-hidden rounded-2xl border border-purple/30 bg-ink-800 p-4 shadow-[0_10px_40px_-10px_rgba(124,58,237,0.45)]">
-              <div className="flex items-start gap-3">
-                {preview ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={preview} alt="" className="h-12 w-12 shrink-0 rounded-full object-cover" />
-                ) : (
-                  <TokenAvatar ticker={f.ticker || "?"} size={48} className="shrink-0" />
-                )}
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold text-white">{f.name.trim() || "Your token"}</p>
-                  <p className="truncate text-xs text-white/45">
-                    <span className="font-mono text-purple-light">${f.ticker || "TICKER"}</span> · {f.showX && me?.xHandle ? `@${me.xHandle}` : me?.handle ?? "Shade #????"}
-                  </p>
-                </div>
-                {f.stealth && <EyeOff className="h-4 w-4 text-purple-light" />}
-              </div>
-              {f.description && <p className="mt-3 line-clamp-3 text-xs text-white/55">{f.description}</p>}
-              <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.16em] text-white/35">Holders</p>
-                  <p className="font-mono text-white">{devBuyWei > 0n ? 1 : 0}</p>
-                </div>
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.16em] text-white/35">Dev buy</p>
-                  <Redacted value="000000" className="text-white/30" />
-                </div>
-              </div>
-              <div className="mt-4">
-                <ProgressBar bps={0} />
-              </div>
-            </motion.div>
-
+            {previewCard}
             <Panel>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-white/50">Launch fee</span>
-                  <span className="font-mono tabular-nums text-white">{cfg.data ? `${cfg.data.launchFeeHype} HYPE` : "…"}</span>
-                </div>
-                {devBuyWei > 0n && (
-                  <div className="flex justify-between">
-                    <span className="text-white/50">Dev buy</span>
-                    <span className="font-mono tabular-nums text-white">{fmtHype(devBuyWei)} HYPE</span>
-                  </div>
-                )}
-                <div className="flex justify-between border-t border-white/5 pt-2">
-                  <span className="text-white/70">Total</span>
-                  <span className="font-mono tabular-nums text-white">{total !== null ? `${fmtHype(total)} HYPE` : "…"}</span>
-                </div>
-                {cfg.data && (
-                  <p className="pt-1 text-[11px] text-white/35">
-                    Trade fee {(cfg.data.tradeFeeBps + cfg.data.creatorFeeBps) / 100}% · you earn {cfg.data.creatorFeeBps / 100}% of every trade as creator.
-                  </p>
-                )}
-                {status === "authed" && hypeBal !== null && (
-                  <p className={cn("text-[11px]", insufficient ? "text-amber-300" : "text-white/35")}>
-                    Your balance: <Redacted reveal value={`${fmtHype(hypeBal)} HYPE`} />
-                  </p>
-                )}
-              </div>
-              <div className="mt-4">
-                {status !== "authed" ? (
-                  <SignInButton full className="h-12" />
-                ) : (
-                  <button
-                    type="submit"
-                    disabled={submitting || paused || insufficient}
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-purple text-sm font-semibold text-white shadow-glow transition hover:shadow-glow-lg disabled:cursor-not-allowed disabled:bg-white/[0.06] disabled:text-white/40 disabled:shadow-none"
-                  >
-                    {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Rocket className="h-4 w-4" />}
-                    {paused ? "Launches are paused" : insufficient ? "Insufficient HYPE" : f.stealth ? "Seal stealth launch" : "Launch token"}
-                  </button>
-                )}
-              </div>
+              {costs}
+              <div className="mt-4">{submitBtn}</div>
             </Panel>
           </div>
+        </div>
+
+        {/* mobile: costs + sticky submit above the tab bar */}
+        <div className="lg:hidden">
+          <Panel title="Cost">{costs}</Panel>
+        </div>
+        <div className="sticky bottom-[var(--app-bottomnav-h,calc(64px+env(safe-area-inset-bottom)))] z-30 -mx-[var(--app-gutter,16px)] -mb-8 border-t border-white/[0.06] bg-ink-900/90 px-[var(--app-gutter,16px)] py-2.5 backdrop-blur-xl md:-mb-16 md:pb-[calc(env(safe-area-inset-bottom)+10px)] lg:hidden">
+          <div className="mx-auto flex max-w-3xl items-center gap-3">
+            <div className="min-w-0 shrink-0">
+              <p className="text-[10px] uppercase tracking-[0.16em] text-white/35">Total</p>
+              <p className="font-mono text-sm tabular-nums text-white">{total !== null ? `${fmtHype(total)} HYPE` : "…"}</p>
+            </div>
+            <div className="min-w-0 flex-1">{submitBtn}</div>
+          </div>
+        </div>
+        <div className={cn("fixed inset-0 z-[96] lg:hidden", !submitting && "pointer-events-none")}>
+          <SealingOverlay show={submitting} label={phase} />
         </div>
       </form>
       {toasts}

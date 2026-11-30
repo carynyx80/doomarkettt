@@ -8,8 +8,10 @@ type Props = {
   className?: string;
   /**
    * "plain": the bare black mark (white/light backgrounds).
-   * "tile": the mark on a #141217 rounded tile with a faint purple edge, so the
-   *         black hood stays visible on the dark app (#0A0A0B).
+   * "tile": the mark on a lighter (#221e2b -> #17141d) rounded tile with a purple
+   *         ring, inner glow behind the hood and a light rim stroke around the
+   *         silhouette, so the black hood + purple eye read on the dark app
+   *         (#0A0A0B) even at 28-40px.
    */
   variant?: "plain" | "tile";
   title?: string;
@@ -21,6 +23,8 @@ export function LogoMark({ size = 32, className, variant = "plain", title }: Pro
   const glowId = `dm-glow-${uid}`;
   const glow2Id = `dm-glow2-${uid}`;
   const tile = variant === "tile";
+  const tileBgId = `dm-tilebg-${uid}`;
+  const haloId = `dm-halo-${uid}`;
 
   const mark = (
     <>
@@ -59,12 +63,29 @@ export function LogoMark({ size = 32, className, variant = "plain", title }: Pro
         <filter id={glow2Id} x="-50%" y="-200%" width="200%" height="500%">
           <feGaussianBlur stdDeviation="6" />
         </filter>
+        {tile && (
+          <>
+            <linearGradient id={tileBgId} x1="0" y1="0" x2="0" y2="1024" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#262130" />
+              <stop offset="1" stopColor="#16131c" />
+            </linearGradient>
+            <radialGradient id={haloId} cx="512" cy="470" r="420" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="rgba(139,92,246,0.42)" />
+              <stop offset="0.55" stopColor="rgba(124,58,237,0.14)" />
+              <stop offset="1" stopColor="rgba(124,58,237,0)" />
+            </radialGradient>
+          </>
+        )}
       </defs>
       {tile ? (
         <>
-          <rect x="16" y="16" width="992" height="992" rx="260" fill="#141217" stroke="rgba(167,139,250,0.28)" strokeWidth="24" />
-          <ellipse cx="512" cy="500" rx="300" ry="200" fill="rgba(124,58,237,0.10)" />
-          <g transform="translate(512 525) scale(0.8) translate(-512 -518)">{mark}</g>
+          <rect x="20" y="20" width="984" height="984" rx="256" fill={`url(#${tileBgId})`} stroke="rgba(167,139,250,0.55)" strokeWidth="32" />
+          <rect x="20" y="20" width="984" height="984" rx="256" fill={`url(#${haloId})`} />
+          <g transform="translate(512 528) scale(0.8) translate(-512 -518)">
+            {/* light rim so the black silhouette separates from the tile */}
+            <path d={SILHOUETTE} fill="none" stroke="#635a7a" strokeWidth="56" strokeLinejoin="round" />
+            {mark}
+          </g>
         </>
       ) : (
         mark

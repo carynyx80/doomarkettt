@@ -9,7 +9,7 @@ import { useAuth } from "@/lib/auth";
 import { fmtHype, shortAddr, timeAgo } from "@/lib/format";
 import { explorerAddr, explorerTx } from "@/lib/chain";
 import { formatUnits } from "@doomarket/shared";
-import { PageTitle, Panel, Skeleton, Toggle, Field, inputCls, Empty } from "@/components/app/bits";
+import { CopyButton, PageTitle, Panel, Skeleton, Toggle, Field, inputCls, Empty } from "@/components/app/bits";
 import { SignInButton } from "@/components/app/AuthGate";
 import { StatusChip } from "@/components/app/StatusChip";
 import { useToasts } from "@/components/app/Toast";
@@ -23,7 +23,7 @@ export default function AdminPage() {
   const { isAdmin, status } = useAuth();
   if (status !== "authed")
     return (
-      <div className="mx-auto max-w-md py-20 text-center">
+      <div className="mx-auto max-w-md py-12 text-center sm:py-20">
         <ShieldAlert className="mx-auto mb-4 h-8 w-8 text-purple-light" />
         <p className="font-display text-xl text-white">Admin console</p>
         <p className="mt-1 mb-6 text-sm text-white/50">Sign in with an admin wallet to continue.</p>
@@ -32,11 +32,11 @@ export default function AdminPage() {
     );
   if (!isAdmin)
     return (
-      <div className="mx-auto max-w-md py-24 text-center">
+      <div className="mx-auto max-w-md py-12 text-center sm:py-24">
         <p className="font-mono text-6xl font-semibold tracking-tightest text-white/10">403</p>
         <p className="mt-4 font-display text-xl text-white">Not authorized</p>
         <p className="mt-1 text-sm text-white/50">This wallet is not on the admin list.</p>
-        <Link href="/app" className="mt-6 inline-block text-sm text-purple-light hover:underline">
+        <Link href="/app" className="mt-4 inline-flex min-h-[44px] items-center text-sm text-purple-light hover:underline">
           Back to Explore
         </Link>
       </div>
@@ -101,7 +101,7 @@ function AdminConsole() {
   const d = q.data;
   if (q.isLoading)
     return (
-      <div className="mx-auto max-w-6xl space-y-4">
+      <div className="mx-auto w-full max-w-6xl space-y-4">
         <Skeleton className="h-10 w-48" />
         <div className="grid gap-4 md:grid-cols-3">
           {[0, 1, 2].map((i) => (
@@ -130,7 +130,7 @@ function AdminConsole() {
           </>
         }
         right={
-          <button onClick={() => void q.refetch()} className="inline-flex items-center gap-2 self-start rounded-xl border border-white/10 px-3 py-2 text-sm text-white/70 hover:text-white">
+          <button onClick={() => void q.refetch()} className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-xl border border-white/10 px-3 text-sm text-white/70 hover:text-white">
             <RefreshCw className={cn("h-4 w-4", q.isFetching && "animate-spin")} /> Refresh
           </button>
         }
@@ -138,7 +138,7 @@ function AdminConsole() {
 
       {/* Kill switches */}
       <Panel title="Kill switches">
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 md:grid-cols-3">
           {(
             [
               ["pauseLaunches", "Pause launches"],
@@ -162,7 +162,7 @@ function AdminConsole() {
         )}
       </Panel>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <Panel title="Company wallet">
           <p className="font-mono text-2xl tabular-nums text-white">{bal === null ? "—" : `${fmtHype(bal, 2)}`}</p>
           <p className="text-xs text-white/40">on-chain HYPE {d.mode === "paper" && "(paper mode: n/a)"}</p>
@@ -176,9 +176,12 @@ function AdminConsole() {
               {solvent ? "Fully backed" : "Liabilities exceed balance"}
             </p>
           )}
-          <a href={explorerAddr(d.companyWallet)} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 font-mono text-xs text-white/40 hover:text-purple-light">
-            {shortAddr(d.companyWallet)} <ExternalLink className="h-3 w-3" />
-          </a>
+          <span className="mt-2 inline-flex items-center gap-1">
+            <a href={explorerAddr(d.companyWallet)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-mono text-xs text-white/40 hover:text-purple-light">
+              {shortAddr(d.companyWallet)} <ExternalLink className="h-3 w-3" />
+            </a>
+            <CopyButton value={d.companyWallet} label="Copy company wallet" />
+          </span>
         </Panel>
 
         <Panel title="Platform fees">
@@ -202,7 +205,7 @@ function AdminConsole() {
             <button
               onClick={() => reconcile.mutate()}
               disabled={reconcile.isPending}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-purple px-3 py-1.5 text-xs font-medium text-white shadow-glow disabled:opacity-60"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-purple px-3 text-xs font-medium text-white shadow-glow disabled:opacity-60"
             >
               {reconcile.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />} Run
             </button>
@@ -230,8 +233,53 @@ function AdminConsole() {
         {d.reviewQueue.length === 0 ? (
           <p className="text-sm text-white/40">Queue is empty.</p>
         ) : (
-          <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-            <table className="w-full min-w-[640px] text-sm">
+          <>
+          <ul className="space-y-2 lg:hidden">
+            {d.reviewQueue.map((w) => {
+              const busy = review.isPending && review.variables?.id === w.id;
+              return (
+                <li key={w.id} className="rounded-xl border border-white/[0.06] bg-ink p-3 text-sm">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="truncate font-mono tabular-nums text-white">
+                      {formatUnits(big(w.amount), assetDecimals(w.asset), 4)} <span className="text-white/60">{assetLabel(w.asset, tickers)}</span>
+                    </span>
+                    <span className="shrink-0 font-mono text-xs tabular-nums text-white/45">{timeAgo(w.at)}</span>
+                  </div>
+                  <dl className="mt-2 grid grid-cols-2 gap-2 text-[11px]">
+                    <div className="min-w-0">
+                      <dt className="uppercase tracking-wider text-white/35">User</dt>
+                      <dd className="flex items-center gap-1 font-mono text-white/70">
+                        {shortAddr(w.address)} <CopyButton value={w.address} label="Copy user address" />
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="uppercase tracking-wider text-white/35">Destination</dt>
+                      <dd className="flex items-center gap-1 font-mono">
+                        <a href={explorerAddr(w.destination)} target="_blank" rel="noreferrer" className="text-white/60 hover:text-purple-light">
+                          {shortAddr(w.destination)}
+                        </a>
+                        <CopyButton value={w.destination} label="Copy destination address" />
+                      </dd>
+                    </div>
+                  </dl>
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    <button disabled={busy} onClick={() => review.mutate({ id: w.id, action: "approve" })} className="min-h-[44px] rounded-lg bg-purple text-sm text-white disabled:opacity-50">
+                      Approve
+                    </button>
+                    <button
+                      disabled={busy}
+                      onClick={() => confirm("Reject and refund this withdrawal?") && review.mutate({ id: w.id, action: "reject" })}
+                      className="min-h-[44px] rounded-lg border border-white/10 text-sm text-white/70 hover:text-white disabled:opacity-50"
+                    >
+                      Reject
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="hidden lg:block">
+            <table className="w-full text-sm">
               <thead className="text-left text-[11px] uppercase tracking-wider text-white/35">
                 <tr>
                   <th className="pb-2 font-normal">User</th>
@@ -276,6 +324,7 @@ function AdminConsole() {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </Panel>
 
@@ -300,7 +349,7 @@ function AdminConsole() {
                     <button
                       onClick={() => retry.mutate(g.tokenId)}
                       disabled={retry.isPending && retry.variables === g.tokenId}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-purple/40 px-3 py-1 text-xs text-purple-light hover:bg-purple/10 disabled:opacity-50"
+                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-purple/40 px-3 text-xs text-purple-light hover:bg-purple/10 disabled:opacity-50"
                     >
                       {retry.isPending && retry.variables === g.tokenId ? <Loader2 className="h-3 w-3 animate-spin" /> : <RefreshCw className="h-3 w-3" />} Retry
                     </button>
@@ -320,8 +369,31 @@ function AdminConsole() {
 
       {/* Tokens */}
       <Panel title="Tokens">
-        <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-          <table className="w-full min-w-[520px] text-sm">
+        <ul className="divide-y divide-white/[0.04] sm:hidden">
+          {d.tokens.map((t) => (
+            <li key={t.id} className={cn("flex items-center gap-3 py-2.5", t.hidden && "opacity-50")}>
+              <div className="min-w-0 flex-1">
+                <Link href={`/token/${t.id}`} className="block truncate text-sm text-white hover:text-purple-light">
+                  {t.name} <span className="text-white/40">${t.ticker}</span>
+                </Link>
+                <div className="mt-1 flex items-center gap-2">
+                  <StatusChip status={t.status} />
+                  <span className="font-mono text-[11px] tabular-nums text-white/40">{timeAgo(t.createdAt)}</span>
+                </div>
+              </div>
+              <button
+                onClick={() => hide.mutate({ id: t.id, hidden: !t.hidden })}
+                disabled={hide.isPending && hide.variables?.id === t.id}
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border border-white/10 px-3 text-xs text-white/70 hover:text-white disabled:opacity-50"
+              >
+                {t.hidden ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                {t.hidden ? "Unhide" : "Hide"}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden sm:block">
+          <table className="w-full text-sm">
             <thead className="text-left text-[11px] uppercase tracking-wider text-white/35">
               <tr>
                 <th className="pb-2 font-normal">Token</th>
@@ -463,12 +535,12 @@ function FeeEditor({ settings, saving, onSave }: { settings: RuntimeSettings; sa
                 setForm(pick(settings));
                 setDirty(false);
               }}
-              className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-white/60"
+              className="min-h-[36px] rounded-lg border border-white/10 px-3 text-xs text-white/60"
             >
               Reset
             </button>
           )}
-          <button onClick={save} disabled={!dirty || !valid || saving} className="rounded-lg bg-purple px-3 py-1.5 text-xs font-medium text-white shadow-glow disabled:opacity-40">
+          <button onClick={save} disabled={!dirty || !valid || saving} className="min-h-[36px] rounded-lg bg-purple px-3 text-xs font-medium text-white shadow-glow disabled:opacity-40">
             {saving ? "Saving…" : "Save changes"}
           </button>
         </div>

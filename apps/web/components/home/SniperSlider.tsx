@@ -8,7 +8,7 @@ import { fakeTrades, type FakeTrade } from "./fake";
 function Rows({ trades, redacted }: { trades: FakeTrade[]; redacted: boolean }) {
   return (
     <div className="flex h-full flex-col">
-      <div className="grid grid-cols-[3rem_1fr_3.5rem_5rem] gap-2 border-b border-white/10 px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-white/35 sm:grid-cols-[3.5rem_1fr_4rem_6rem_4.5rem] sm:px-6">
+      <div className="grid grid-cols-[2.25rem_1fr_2.75rem_4rem] gap-2 border-b border-white/10 px-3 py-3 min-[400px]:grid-cols-[3rem_1fr_3.5rem_5rem] min-[400px]:px-4 text-[10px] font-bold uppercase tracking-widest text-white/35 sm:grid-cols-[3.5rem_1fr_4rem_6rem_4.5rem] sm:px-6">
         <span>Age</span>
         <span>Wallet</span>
         <span>Side</span>
@@ -18,17 +18,17 @@ function Rows({ trades, redacted }: { trades: FakeTrade[]; redacted: boolean }) 
       {trades.map((t, i) => (
         <div
           key={i}
-          className="grid grid-cols-[3rem_1fr_3.5rem_5rem] items-center gap-2 border-b border-white/[0.04] px-4 py-2.5 font-mono text-[12px] sm:grid-cols-[3.5rem_1fr_4rem_6rem_4.5rem] sm:px-6 sm:text-[13px]"
+          className="grid grid-cols-[2.25rem_1fr_2.75rem_4rem] items-center gap-2 border-b border-white/[0.04] px-3 py-2.5 min-[400px]:grid-cols-[3rem_1fr_3.5rem_5rem] min-[400px]:px-4 font-mono text-[12px] sm:grid-cols-[3.5rem_1fr_4rem_6rem_4.5rem] sm:px-6 sm:text-[13px]"
         >
           <span className="text-white/35">{t.time}</span>
           {redacted ? (
-            <span className="select-none tracking-tighter text-purple-light/70">████████████</span>
+            <span className="block h-3 w-full max-w-[7.5rem] rounded-sm bg-purple-light/45" />
           ) : (
             <span className="truncate text-white">{t.wallet}</span>
           )}
           <span className={t.side === "buy" ? "text-up" : "text-down"}>{t.side.toUpperCase()}</span>
           {redacted ? (
-            <span className="select-none text-right tracking-tighter text-purple-light/70">█████</span>
+            <span className="ml-auto block h-3 w-full max-w-[3.25rem] rounded-sm bg-purple-light/45" />
           ) : (
             <span className={cn("text-right tabular", Number(t.size) > 100 ? "font-bold text-amber-300" : "text-white")}>{t.size}</span>
           )}
@@ -53,9 +53,9 @@ export function SniperSlider() {
   }, []);
 
   return (
-    <section className="relative z-10 px-4 py-20 sm:px-6 sm:py-28">
+    <section className="relative z-10 px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10 max-w-3xl">
+        <div className="mb-8 max-w-3xl sm:mb-10">
           <div className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-purple">Drag to compare</div>
           <h2 className="font-display text-3xl font-black leading-[1.02] tracking-tight sm:text-5xl">
             What snipers see.
@@ -66,7 +66,7 @@ export function SniperSlider() {
 
         <div
           ref={boxRef}
-          className="relative select-none overflow-hidden rounded-3xl bg-ink text-white shadow-[0_30px_80px_rgba(10,10,11,0.25)] [touch-action:pan-y]"
+          className="relative cursor-ew-resize select-none overflow-hidden rounded-3xl bg-ink text-white shadow-[0_30px_80px_rgba(10,10,11,0.25)] [touch-action:pan-y]"
           onPointerDown={(e) => {
             dragging.current = true;
             (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
@@ -78,16 +78,18 @@ export function SniperSlider() {
         >
           {/* left: exposed */}
           <div className="relative">
-            <div className="flex items-center justify-between px-4 pt-5 sm:px-6">
+            <div className="flex items-center justify-between px-3 pt-4 min-[400px]:px-4 sm:px-6 sm:pt-5">
               <span className="rounded-full bg-down/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-down">Public launchpad</span>
             </div>
             <div className="pt-3">
               <Rows trades={trades} redacted={false} />
             </div>
+            {/* handle track: keeps the grip off the rows so it never covers trade text */}
+            <div className="h-16" />
           </div>
           {/* right: redacted, clipped from divider */}
           <div className="absolute inset-0 bg-[#100d16]" style={{ clipPath: `inset(0 0 0 ${pct}%)` }} aria-hidden="true">
-            <div className="flex items-center justify-end px-4 pt-5 sm:px-6">
+            <div className="flex items-center justify-end px-3 pt-4 min-[400px]:px-4 sm:px-6 sm:pt-5">
               <span className="rounded-full bg-purple/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-purple-light">DOOMARKET</span>
             </div>
             <div className="pt-3">
@@ -98,6 +100,9 @@ export function SniperSlider() {
           {/* divider */}
           <div className="pointer-events-none absolute inset-y-0" style={{ left: `${pct}%` }}>
             <div className="absolute inset-y-0 -translate-x-1/2 border-l-2 border-purple shadow-[0_0_20px_rgba(124,58,237,0.8)]" />
+          </div>
+          {/* grip: clamped so it stays fully visible at 0% / 100% */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-2 h-12">
             <div
               role="slider"
               tabIndex={0}
@@ -111,13 +116,14 @@ export function SniperSlider() {
                 if (e.key === "Home") setPct(0);
                 if (e.key === "End") setPct(100);
               }}
-              className="pointer-events-auto absolute top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full bg-purple text-white shadow-glow-lg outline-none ring-4 ring-purple/30 focus-visible:ring-purple-light"
+              style={{ left: `clamp(1.75rem, ${pct}%, calc(100% - 1.75rem))` }}
+              className="pointer-events-auto absolute top-0 flex h-12 w-12 -translate-x-1/2 cursor-ew-resize touch-none items-center justify-center rounded-full bg-purple text-white shadow-glow-lg outline-none ring-4 ring-purple/30 focus-visible:ring-purple-light"
             >
               <GripVertical className="h-5 w-5" />
             </div>
           </div>
         </div>
-        <p className="mt-4 text-sm text-black/50">
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-black/50">
           Same trades. On a public launchpad every wallet and size is a signal to copy, front-run or dump on. On DOOMARKET the feed only shows that a trade happened.
         </p>
       </div>

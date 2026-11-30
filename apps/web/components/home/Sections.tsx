@@ -9,10 +9,11 @@ import { XLink } from "@/components/brand/XLogo";
 import { cn } from "@/lib/cn";
 import { EnterAppButton } from "./EnterAppButton";
 
-function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
+function Reveal({ children, delay = 0, className, as = "div" }: { children: React.ReactNode; delay?: number; className?: string; as?: "div" | "li" }) {
   const reduce = useReducedMotion();
+  const Comp = as === "li" ? motion.li : motion.div;
   return (
-    <motion.div
+    <Comp
       className={className}
       initial={reduce ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -20,32 +21,32 @@ function Reveal({ children, delay = 0, className }: { children: React.ReactNode;
       transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </motion.div>
+    </Comp>
   );
 }
 
 export function HomeNav() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto mt-3 flex max-w-6xl items-center justify-between rounded-full border border-black/[0.06] bg-white/70 px-3 py-2 shadow-[0_8px_30px_rgba(10,10,11,0.05)] backdrop-blur-xl mx-3 sm:mx-6 sm:px-4 xl:mx-auto">
-        <Link href="/" className="flex items-center gap-2" aria-label="DOOMARKET home">
-          <LogoMark className="h-8 w-8" />
-          <span className="font-display text-sm font-extrabold tracking-tight sm:text-base">DOOMARKET</span>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-6">
+      <div className="mx-auto mt-3 flex max-w-6xl items-center justify-between rounded-full border border-black/[0.06] bg-white/80 py-1 pl-3 pr-1 shadow-[0_8px_30px_rgba(10,10,11,0.05)] backdrop-blur-md sm:pl-4 sm:pr-1.5">
+        <Link href="/" className="flex min-h-[44px] items-center gap-2" aria-label="DOOMARKET home">
+          <LogoMark className="h-7 w-7 shrink-0 sm:h-8 sm:w-8" />
+          <span className="whitespace-nowrap font-display text-sm font-extrabold tracking-tight sm:text-base">DOOMARKET</span>
         </Link>
         <nav className="hidden items-center gap-6 text-sm font-semibold text-black/60 md:flex" aria-label="Marketing">
-          <a href="#how" className="hover:text-ink">
+          <a href="#how" className="inline-flex min-h-[44px] items-center hover:text-ink">
             How it works
           </a>
-          <a href="#token" className="hover:text-ink">
+          <a href="#token" className="inline-flex min-h-[44px] items-center hover:text-ink">
             $DOOMARKET
           </a>
-          <a href="#faq" className="hover:text-ink">
+          <a href="#faq" className="inline-flex min-h-[44px] items-center hover:text-ink">
             FAQ
           </a>
         </nav>
-        <div className="flex items-center gap-2">
-          <XLink className="grid h-9 w-9 place-items-center rounded-full text-ink hover:bg-black/[0.06] hover:text-purple" />
-          <Link href="/app" className="rounded-full bg-ink px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-purple sm:text-sm">
+        <div className="flex items-center gap-1">
+          <XLink className="grid h-11 w-11 place-items-center rounded-full text-ink hover:bg-black/[0.06] hover:text-purple" />
+          <Link href="/app" className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full bg-ink px-3.5 text-xs font-bold text-white transition-colors hover:bg-purple sm:px-5 sm:text-sm">
             Enter App
           </Link>
         </div>
@@ -63,17 +64,17 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section id="how" className="relative z-10 scroll-mt-24 px-4 py-20 sm:px-6 sm:py-28">
+    <section id="how" className="relative z-10 scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <div className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-purple">How it works</div>
           <h2 className="max-w-3xl font-display text-3xl font-black leading-[1.02] tracking-tight sm:text-5xl">Four steps. Zero exposure.</h2>
         </Reveal>
-        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {STEPS.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.08}>
-              <li className="group relative h-full list-none rounded-3xl border border-black/[0.07] bg-white p-6 transition-all hover:-translate-y-1 hover:border-purple/30 hover:shadow-[0_20px_50px_rgba(124,58,237,0.12)]">
-                <div className="mb-8 flex items-center justify-between">
+            <Reveal as="li" key={s.title} delay={i * 0.08} className="list-none">
+              <div className="group relative h-full rounded-3xl border border-black/[0.07] bg-white p-5 transition-all sm:p-6 hover:-translate-y-1 hover:border-purple/30 hover:shadow-[0_20px_50px_rgba(124,58,237,0.12)]">
+                <div className="mb-4 flex items-center justify-between sm:mb-8">
                   <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink text-white transition-colors group-hover:bg-purple">
                     <s.icon className="h-5 w-5" />
                   </span>
@@ -81,7 +82,7 @@ export function HowItWorks() {
                 </div>
                 <h3 className="font-display text-lg font-black">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-black/55">{s.body}</p>
-              </li>
+              </div>
             </Reveal>
           ))}
         </ol>
@@ -92,34 +93,34 @@ export function HowItWorks() {
 
 export function TokenSection() {
   return (
-    <section id="token" className="relative z-10 scroll-mt-24 px-4 pb-20 sm:px-6 sm:pb-28">
+    <section id="token" className="relative z-10 scroll-mt-20 px-4 pb-16 sm:px-6 sm:pb-24 lg:pb-28">
       <Reveal className="mx-auto max-w-6xl">
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-ink px-6 py-14 text-white sm:px-14 sm:py-20">
+        <div className="relative overflow-hidden rounded-[2rem] bg-ink px-5 py-10 text-white sm:rounded-[2.5rem] sm:px-10 sm:py-16 lg:px-14 lg:py-20">
           <div
-            className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full opacity-70 blur-[80px]"
+            className="pointer-events-none absolute -right-24 -top-24 h-[280px] w-[280px] rounded-full opacity-70 blur-[56px] sm:h-[420px] sm:w-[420px] sm:blur-[80px]"
             style={{ background: "radial-gradient(circle, #7C3AED, transparent 70%)" }}
             aria-hidden="true"
           />
-          <div className="relative grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
+          <div className="relative grid items-center gap-8 sm:gap-10 md:grid-cols-[1.3fr_1fr]">
             <div>
               <span className="rounded-full border border-purple/40 bg-purple/15 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-purple-light">Coming soon</span>
-              <h2 className="mt-5 font-display text-4xl font-black tracking-tight sm:text-6xl">$DOOMARKET</h2>
-              <p className="mt-4 max-w-lg text-base leading-relaxed text-white/60">
+              <h2 className="mt-5 font-display text-[clamp(1.75rem,8.5vw,3.75rem)] font-black leading-none md:text-[clamp(2rem,4.6vw,3.75rem)] tracking-tight">$DOOMARKET</h2>
+              <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-white/60 sm:text-base">
                 The platform token is in development. We&apos;re exploring utility like fee discounts, early access to new privacy tools and a say in platform parameters.
                 Nothing has been issued yet. Details will be published here first.
               </p>
               <Link
                 href="/doomarket"
-                className="mt-7 inline-flex rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold hover:border-purple-light hover:text-purple-light"
+                className="mt-7 inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold hover:border-purple-light hover:text-purple-light"
               >
                 Read more
               </Link>
             </div>
             <div className="flex justify-center">
-              <div className="relative flex h-48 w-48 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-purple/50 to-transparent shadow-glow-lg sm:h-60 sm:w-60">
+              <div className="relative flex h-40 w-40 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-purple/50 to-transparent shadow-glow-lg sm:h-52 sm:w-52 lg:h-60 lg:w-60">
                 <div className="absolute inset-4 animate-[spin_24s_linear_infinite] rounded-full border border-dashed border-purple-light/30" />
                 <span className="font-display text-3xl font-black tracking-tight sm:text-4xl">
-                  DB<span className="text-purple-light">.</span>
+                  DM<span className="text-purple-light">.</span>
                 </span>
               </div>
             </div>
@@ -162,8 +163,8 @@ export function FAQ() {
   const reduce = useReducedMotion();
   const base = useId();
   return (
-    <section id="faq" className="relative z-10 scroll-mt-24 border-t border-black/[0.06] bg-paper-off px-4 py-20 sm:px-6 sm:py-28">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1fr_1.6fr]">
+    <section id="faq" className="relative z-10 scroll-mt-20 border-t border-black/[0.06] bg-paper-off px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
+      <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_1.6fr] md:gap-10">
         <Reveal>
           <div className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-purple">FAQ</div>
           <h2 className="font-display text-3xl font-black leading-[1.02] tracking-tight sm:text-5xl">Questions, answered.</h2>
@@ -179,7 +180,7 @@ export function FAQ() {
                     aria-expanded={isOpen}
                     aria-controls={`${base}-a${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 py-5 text-left text-base font-bold sm:text-lg"
+                    className="flex min-h-[44px] w-full items-center justify-between gap-4 py-4 text-left text-[15px] font-bold leading-snug sm:py-5 sm:text-lg"
                   >
                     {f.q}
                     <Plus className={cn("h-5 w-5 shrink-0 transition-transform duration-300", isOpen && "rotate-45 text-purple")} />
@@ -197,7 +198,7 @@ export function FAQ() {
                       transition={{ duration: reduce ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-5 pr-8 text-[15px] leading-relaxed text-black/60">{f.a}</p>
+                      <p className="pb-5 pr-2 text-[15px] leading-relaxed text-black/60 sm:pr-8">{f.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -212,13 +213,13 @@ export function FAQ() {
 
 export function FinalCTA() {
   return (
-    <section className="relative z-10 overflow-hidden px-4 py-24 text-center sm:px-6 sm:py-32">
+    <section className="relative z-10 overflow-hidden px-4 py-20 text-center sm:px-6 sm:py-28 lg:py-32">
       <Reveal>
         <h2 className="font-display font-black leading-[0.9] tracking-tightest" style={{ fontSize: "clamp(2.5rem, 8vw, 7rem)" }}>
           Go dark<span className="text-purple">.</span>
         </h2>
         <p className="mx-auto mt-5 max-w-md text-black/55">Launch or trade without putting your wallet on display.</p>
-        <div className="mt-10">
+        <div className="mt-8 sm:mt-10">
           <EnterAppButton />
         </div>
       </Reveal>
@@ -228,7 +229,7 @@ export function FinalCTA() {
 
 export function Footer() {
   return (
-    <footer className="relative z-10 bg-ink px-4 py-12 text-white sm:px-6">
+    <footer className="relative z-10 bg-ink px-4 pb-10 pt-12 text-white sm:px-6">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
           <LogoMark variant="tile" className="h-10 w-10" />
@@ -237,17 +238,17 @@ export function Footer() {
             <div className="text-xs text-white/45">Launch in the dark.</div>
           </div>
         </div>
-        <nav className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/60" aria-label="Footer">
-          <Link href="/app" className="hover:text-white">
+        <nav className="-my-2 flex flex-wrap gap-x-6 text-sm text-white/60" aria-label="Footer">
+          <Link href="/app" className="inline-flex min-h-[44px] items-center hover:text-white">
             App
           </Link>
-          <Link href="/docs" className="hover:text-white">
+          <Link href="/docs" className="inline-flex min-h-[44px] items-center hover:text-white">
             Docs
           </Link>
-          <Link href="/how-it-works" className="hover:text-white">
+          <Link href="/how-it-works" className="inline-flex min-h-[44px] items-center hover:text-white">
             How it works
           </Link>
-          <XLink showHandle className="hover:text-white" />
+          <XLink showHandle className="min-h-[44px] hover:text-white" />
         </nav>
         <div className="flex items-center gap-2 text-xs font-semibold text-white/45">
           <span className="h-1.5 w-1.5 rounded-full bg-purple-light" />

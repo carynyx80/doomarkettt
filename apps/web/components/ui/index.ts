@@ -7,4 +7,4 @@ export { ProgressBar } from "./ProgressBar";
 export { Spinner } from "./Spinner";
 export { TokenAvatar } from "./TokenAvatar";
 export { Modal } from "./Modal";
-export { Tabs, type TabItem } from "./Tabs";
+export { Tabs, type TabItem, type TabsProps } from "./Tabs";

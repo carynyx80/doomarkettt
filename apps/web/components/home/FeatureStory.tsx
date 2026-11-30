@@ -13,7 +13,7 @@ const FEATURES: { title: string; body: string; Visual: ComponentType }[] = [
   { title: "Auto-graduation to DEX", body: "Hit the target and the token deploys and pairs on a DEX automatically. Liquidity seeded, contract public, holders keep their bags.", Visual: GraduationVisual },
 ];
 
-/** Desktop: sticky scroll-pinned story. Mobile: stacked cards. */
+/** Desktop (lg+): sticky scroll-pinned story. Phones/tablets: stacked cards. */
 export function FeatureStory() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -28,28 +28,28 @@ export function FeatureStory() {
 
   return (
     <section className="relative z-10 bg-paper-off">
-      <div className="mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-28">
+      <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-24 lg:pt-28">
         <div className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-purple">Why DOOMARKET</div>
         <h2 className="max-w-3xl font-display text-3xl font-black leading-[1.02] tracking-tight sm:text-5xl">Built so nobody can trade against you.</h2>
       </div>
 
-      {/* mobile stacked */}
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-12 md:hidden">
+      {/* phones + tablets: stacked cards */}
+      <div className="mx-auto grid max-w-6xl gap-4 px-4 pb-16 pt-8 sm:grid-cols-2 sm:gap-5 sm:px-6 sm:pb-24 sm:pt-10 lg:hidden">
         {FEATURES.map((f) => (
-          <article key={f.title} className="overflow-hidden rounded-[2rem] border border-black/[0.06] bg-white">
-            <div className="h-64">
+          <article key={f.title} className="overflow-hidden rounded-[1.75rem] border border-black/[0.06] bg-white sm:last:col-span-2">
+            <div className="h-56 sm:h-60">
               <f.Visual />
             </div>
-            <div className="p-6">
-              <h3 className="font-display text-xl font-black">{f.title}</h3>
+            <div className="p-5 sm:p-6">
+              <h3 className="font-display text-xl font-black leading-tight">{f.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-black/60">{f.body}</p>
             </div>
           </article>
         ))}
       </div>
 
-      {/* desktop pinned */}
-      <div ref={ref} className="relative hidden md:block" style={{ height: `${FEATURES.length * 85}vh` }}>
+      {/* desktop (lg+): scroll-pinned story */}
+      <div ref={ref} className="relative hidden lg:block" style={{ height: `${FEATURES.length * 85}vh` }}>
         <div className="sticky top-0 flex h-[100svh] items-center">
           <div className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_1.1fr] items-center gap-12 px-6">
             <div className="flex gap-6">

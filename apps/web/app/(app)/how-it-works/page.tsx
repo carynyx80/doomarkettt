@@ -35,29 +35,29 @@ const PRIVACY = [
 
 export default function HowItWorksPage() {
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto w-full max-w-5xl">
       <PageHeader eyebrow="How it works" title={<>Four steps. Zero exposure.</>}>
         DOOMARKET is a launchpad where the order flow stays dark until a token graduates. Here&apos;s the full lifecycle.
       </PageHeader>
 
-      <ol className="grid gap-4 sm:grid-cols-2">
+      <ol className="grid gap-3 sm:gap-4 md:grid-cols-2">
         {STEPS.map((s, i) => (
-          <li key={s.title} className="relative overflow-hidden rounded-2xl border border-white/[0.06] bg-ink-800 p-6">
-            <span className="absolute right-5 top-4 font-display text-5xl font-black text-white/[0.04]">{String(i + 1).padStart(2, "0")}</span>
+          <li key={s.title} className="relative overflow-hidden rounded-2xl border border-white/[0.06] bg-ink-800 p-5 sm:p-6">
+            <span className="absolute right-4 top-3 font-display text-4xl font-black tabular-nums text-white/[0.05] sm:right-5 sm:top-4 sm:text-5xl" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
             <s.icon className="mb-4 h-6 w-6 text-purple-light" />
-            <h2 className="font-display text-xl font-bold">{s.title}</h2>
+            <h2 className="font-display text-lg font-bold sm:text-xl">{s.title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-white/60">{s.body}</p>
           </li>
         ))}
       </ol>
 
-      <section className="mt-14">
-        <h2 className="mb-5 flex items-center gap-2 font-display text-2xl font-bold">
-          <EyeOff className="h-6 w-6 text-purple-light" /> Privacy model
+      <section className="mt-10 sm:mt-14">
+        <h2 className="mb-4 flex items-center gap-2 font-display text-xl font-bold sm:mb-5 sm:text-2xl">
+          <EyeOff className="h-5 w-5 shrink-0 text-purple-light sm:h-6 sm:w-6" /> Privacy model
         </h2>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
           {PRIVACY.map((col) => (
-            <div key={col.title} className="rounded-2xl border border-white/[0.06] bg-ink-800 p-6">
+            <div key={col.title} className="rounded-2xl border border-white/[0.06] bg-ink-800 p-5 sm:p-6">
               <h3 className="mb-3 font-semibold">{col.title}</h3>
               <ul className="space-y-2 text-sm text-white/60">
                 {col.items.map((it) => (
@@ -72,18 +72,18 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      <section className="mt-14 rounded-2xl border border-purple/30 bg-gradient-to-br from-purple/15 to-transparent p-6 sm:p-8">
+      <section className="mt-10 rounded-2xl border border-purple/30 bg-gradient-to-br from-purple/15 to-transparent p-5 sm:mt-14 sm:p-8">
         <h2 className="flex items-center gap-2 font-display text-xl font-bold">
           <ShieldCheck className="h-5 w-5 text-purple-light" /> Anti-sniper window
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/60">
           For the first minutes after a token goes live, per-wallet buys are capped. Combined with hidden order flow, there is nothing for bots to front-run.
         </p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Link href="/launch" className="rounded-xl bg-purple px-4 py-2 text-sm font-semibold shadow-glow hover:bg-[#6D28D9]">
+        <div className="mt-5 grid gap-2 sm:flex sm:flex-wrap sm:gap-3">
+          <Link href="/launch" className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-purple px-4 text-sm font-semibold shadow-glow hover:bg-[#6D28D9]">
             Launch a token
           </Link>
-          <Link href="/docs" className="rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold hover:border-purple-light hover:text-purple-light">
+          <Link href="/docs" className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/15 px-4 text-sm font-semibold hover:border-purple-light hover:text-purple-light">
             Read the docs
           </Link>
         </div>

@@ -1,6 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { Check, Copy } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "./util";
 
@@ -31,9 +32,9 @@ export function Panel({ children, className, title, action }: { children: ReactN
 
 export function PageTitle({ title, sub, right }: { title: string; sub?: ReactNode; right?: ReactNode }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">{title}</h1>
+    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mb-5 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
+      <div className="min-w-0">
+        <h1 className="break-words font-display text-[28px] font-semibold leading-tight tracking-tight text-white sm:text-4xl">{title}</h1>
         {sub && <p className="mt-1.5 max-w-xl text-sm text-white/50">{sub}</p>}
       </div>
       {right}
@@ -43,7 +44,7 @@ export function PageTitle({ title, sub, right }: { title: string; sub?: ReactNod
 
 export function Empty({ icon, title, body, children }: { icon?: ReactNode; title: string; body?: ReactNode; children?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 px-6 py-14 text-center">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 px-5 py-8 text-center sm:py-10">
       {icon && <div className="mb-3 text-purple-light">{icon}</div>}
       <p className="font-medium text-white">{title}</p>
       {body && <p className="mt-1 max-w-sm text-sm text-white/45">{body}</p>}
@@ -79,7 +80,7 @@ export function Toggle({ checked, onChange, disabled, label }: { checked: boolea
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cn(
-        "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition disabled:opacity-40",
+        "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition before:absolute before:-inset-x-1 before:-inset-y-2.5 before:content-[''] disabled:opacity-40",
         checked ? "border-purple bg-purple shadow-glow" : "border-white/10 bg-white/5",
       )}
     >
@@ -89,7 +90,7 @@ export function Toggle({ checked, onChange, disabled, label }: { checked: boolea
 }
 
 export const inputCls =
-  "w-full rounded-xl border border-white/[0.08] bg-ink px-3.5 py-2.5 text-sm text-white placeholder:text-white/25 outline-none transition focus:border-purple/60 focus:shadow-[0_0_0_3px_rgba(124,58,237,0.18)]";
+  "w-full min-h-[44px] rounded-xl border border-white/[0.08] bg-ink px-3.5 py-2.5 text-base text-white sm:text-sm placeholder:text-white/25 outline-none transition focus:border-purple/60 focus:shadow-[0_0_0_3px_rgba(124,58,237,0.18)]";
 
 export function Field({ label, hint, error, children }: { label: string; hint?: ReactNode; error?: string | null; children: ReactNode }) {
   return (
@@ -112,12 +113,39 @@ export function Seg<T extends string>({ value, options, onChange, className }: {
           key={o.v}
           type="button"
           onClick={() => onChange(o.v)}
-          className={cn("relative rounded-lg px-3 py-1.5 text-sm transition", value === o.v ? "text-white" : "text-white/45 hover:text-white/80")}
+          className={cn("relative min-h-[40px] rounded-lg px-3 py-1.5 text-sm transition", value === o.v ? "text-white" : "text-white/45 hover:text-white/80")}
         >
           {value === o.v && <motion.span layoutId={`seg-${options.map((x) => x.v).join("")}`} className="absolute inset-0 rounded-lg bg-white/[0.08]" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
           <span className="relative">{o.label}</span>
         </button>
       ))}
     </div>
+  );
+}
+
+/** Small copy-to-clipboard icon button (44px hit area on touch). */
+export function CopyButton({ value, label = "Copy", className }: { value: string; label?: string; className?: string }) {
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      type="button"
+      aria-label={done ? "Copied" : label}
+      title={done ? "Copied" : label}
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        void navigator.clipboard?.writeText(value).then(() => {
+          setDone(true);
+          setTimeout(() => setDone(false), 1200);
+        });
+      }}
+      className={cn(
+        "relative inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-white/40 transition hover:bg-white/5 hover:text-white before:absolute before:-inset-2.5 before:content-['']",
+        done && "text-purple-light",
+        className,
+      )}
+    >
+      {done ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+    </button>
   );
 }

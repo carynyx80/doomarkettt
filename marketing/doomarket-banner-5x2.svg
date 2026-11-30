@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="600" viewBox="0 0 1500 600">
+<defs>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.55"/><stop offset="0.55" stop-color="#7C3AED" stop-opacity="0.12"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#A78BFA" stop-opacity="0.18"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#0A0A0B" stop-opacity="1"/><stop offset="0.35" stop-color="#0A0A0B" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1500" height="600" fill="#0A0A0B"/>
+<!-- logo with halo -->
+<circle cx="265" cy="300" r="300" fill="url(#glow)"/>
+<circle cx="1500" cy="0" r="520" fill="url(#glow2)"/>
+<svg x="45" y="80" width="440" height="440" viewBox="0 0 1024 1024"><defs><linearGradient id="e" x1="376" y1="0" x2="648" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7C3AED"/><stop offset="0.5" stop-color="#A855F7"/><stop offset="1" stop-color="#7C3AED"/></linearGradient><filter id="g" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="18"/></filter><filter id="g2" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter></defs><path d="M341 255A180 180 0 0 1 683 255L790 240L706 345L724 450L790 540L830 650L770 740L680 790L630 812L612 868L580 838L512 905L444 838L412 868L394 812L344 790L254 740L194 650L234 540L300 450L318 345L234 240Z" fill="#161616" stroke="#3a3346" stroke-width="10"/><path d="M700 620L830 650L770 740L680 790Z" fill="#1F1F1F"/><path d="M324 620L194 650L254 740L344 790Z" fill="#1F1F1F"/><path d="M400 200L512 318L624 200L586 200L512 278L438 200Z" fill="#0A0A0A"/><path d="M336 472L392 398L632 398L688 472L640 556L384 556Z" fill="#0A0A0A"/><path d="M724 470L830 650L700 620Z" fill="#0A0A0A"/><path d="M300 470L194 650L324 620Z" fill="#0A0A0A"/><path d="M452 600L512 720L572 600L548 600L512 672L476 600Z" fill="#0A0A0A"/><path d="M376 448Q512 546 648 448Q512 490 376 448Z" fill="rgba(124,58,237,0.6)" filter="url(#g)"/><path d="M376 448Q512 546 648 448Q512 490 376 448Z" fill="#A855F7" opacity="0.7" filter="url(#g2)"/><path d="M376 448Q512 546 648 448Q512 490 376 448Z" fill="url(#e)"/></svg>
+<!-- copy -->
+<text x="520" y="168" font-family="Avenir Next" font-weight="700" font-size="24" letter-spacing="5" fill="#A78BFA">THE PRIVATE LAUNCHPAD ON ELYSIUM</text>
+<text x="514" y="300" font-family="Arial Black" font-size="112" letter-spacing="-2" fill="#FFFFFF">DOOMARKET</text>
+<text x="520" y="378" font-family="Avenir Next" font-weight="700" font-size="56" fill="#FFFFFF">Launch in the <tspan fill="#A78BFA">dark.</tspan></text>
+<text x="520" y="430" font-family="Avenir Next" font-weight="500" font-size="26" fill="#9CA3AF">Hidden buyers. No snipers. Graduates to Uniswap.</text>
+<!-- footer row -->
+<line x1="520" y1="478" x2="1440" y2="478" stroke="#2A2533" stroke-width="2"/>
+<text x="520" y="528" font-family="Avenir Next" font-weight="700" font-size="28" fill="#FFFFFF">doomarket.xyz</text>
+<g transform="translate(790 503) scale(1.25)"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="#FFFFFF"/></g>
+<text x="833" y="528" font-family="Avenir Next" font-weight="700" font-size="28" fill="#FFFFFF">@doomarketxyzzz</text>
+<g transform="translate(1250 508)"><rect width="22" height="22" rx="4" fill="#7C3AED"/><rect x="30" width="60" height="22" rx="4" fill="#A78BFA" opacity="0.8"/><rect x="98" width="40" height="22" rx="4" fill="#7C3AED" opacity="0.8"/></g>
+</svg>

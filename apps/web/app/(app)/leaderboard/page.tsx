@@ -70,7 +70,7 @@ function Board({ title, icon, rows, loading, error }: { title: string; icon: Rea
               initial={{ opacity: 0, x: -6 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.025 }}
-              className="flex items-center gap-3 py-3"
+              className="flex min-h-[56px] items-center gap-3 py-2.5"
             >
               <span
                 className={cn(
@@ -80,11 +80,18 @@ function Board({ title, icon, rows, loading, error }: { title: string; icon: Rea
               >
                 {r.rank === 1 ? <Crown className="h-4 w-4" /> : r.rank}
               </span>
-              <span className="min-w-0 flex-1 truncate text-sm text-white">{r.handle}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm text-white">{r.handle}</span>
+                <span className="block font-mono text-[11px] tabular-nums text-white/35 sm:hidden">
+                  {r.n} {r.nLabel}
+                </span>
+              </span>
               <span className="hidden font-mono text-xs tabular-nums text-white/40 sm:inline">
                 {r.n} {r.nLabel}
               </span>
-              <span className="w-28 text-right font-mono text-sm tabular-nums text-white">{fmtHype(r.vol, 2)} HYPE</span>
+              <span className="shrink-0 text-right font-mono text-sm tabular-nums text-white sm:w-32">
+                {fmtHype(r.vol, 2)} <span className="text-xs text-white/40">HYPE</span>
+              </span>
             </motion.li>
           ))}
         </ol>

@@ -21,7 +21,7 @@ export function StatusChip({ status, className }: { status: string; className?: 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider",
+        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[11px] uppercase leading-4 tracking-wider sm:text-[10px]",
         STYLES[status] ?? "border-white/15 bg-white/5 text-white/70",
         className,
       )}

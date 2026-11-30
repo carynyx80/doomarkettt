@@ -13,7 +13,7 @@ import { useConfig } from "@/lib/hooks";
 import { useChannel } from "@/lib/ws";
 import { fmtHype, shortAddr, timeAgo } from "@/lib/format";
 import { ProgressBar, Redacted } from "@/components/ui";
-import { Field, Panel, Seg, Skeleton, inputCls } from "./bits";
+import { CopyButton, Field, Panel, Seg, Skeleton, inputCls } from "./bits";
 import { StatusChip } from "./StatusChip";
 import type { AccountEvent, Deposit } from "./types";
 import { assetDecimals } from "./types";
@@ -46,7 +46,7 @@ export function DepositPanel({ toast }: { toast: (k: ToastKind, t: string, b?: s
         {deposits.isLoading ? (
           <Skeleton className="h-20" />
         ) : !deposits.data?.deposits.length ? (
-          <p className="py-6 text-center text-sm text-white/40">No deposits yet.</p>
+          <p className="py-5 text-center text-sm text-white/40">No deposits yet.</p>
         ) : (
           <ul className="divide-y divide-white/[0.04]">
             {deposits.data.deposits.map((d) => (
@@ -54,10 +54,13 @@ export function DepositPanel({ toast }: { toast: (k: ToastKind, t: string, b?: s
                 <Redacted reveal value={`${formatUnits(BigInt(d.amount), assetDecimals(d.asset), 4)} ${d.asset}`} className="text-white" />
                 <StatusChip status={d.status} />
                 <span className="flex-1" />
-                <a href={explorerTx(d.txHash)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-mono text-xs text-white/45 hover:text-purple-light">
-                  {shortAddr(d.txHash, 6)} <ExternalLink className="h-3 w-3" />
-                </a>
-                <span className="w-16 text-right text-xs text-white/35">{timeAgo(d.at)}</span>
+                <span className="inline-flex items-center gap-1">
+                  <a href={explorerTx(d.txHash)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-mono text-xs text-white/45 hover:text-purple-light">
+                    {shortAddr(d.txHash, 6)} <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <CopyButton value={d.txHash} label="Copy transaction hash" />
+                </span>
+                <span className="whitespace-nowrap text-right font-mono text-xs tabular-nums text-white/35 sm:w-16">{timeAgo(d.at)}</span>
               </li>
             ))}
           </ul>
@@ -80,7 +83,7 @@ function PaperNotice() {
             DOOMARKET is running on <span className="text-white">Paper HYPE</span>. Every wallet receives <span className="font-mono text-white">100 HYPE</span> the first time it signs in, so you can launch and trade
             risk-free. On-chain deposits are disabled until live mode.
           </p>
-          <button disabled className="mt-4 cursor-not-allowed rounded-xl bg-white/[0.06] px-4 py-2 text-sm text-white/40">
+          <button disabled className="mt-4 min-h-[44px] w-full cursor-not-allowed rounded-xl bg-white/[0.06] px-4 text-sm text-white/40 sm:w-auto">
             On-chain deposit disabled
           </button>
         </div>
@@ -168,7 +171,7 @@ function LiveDeposit({
           )}
           <Field label="Amount" hint={asset === "HYPE" && nativeBal.data ? `wallet: ${fmtHype(nativeBal.data.value)} HYPE` : undefined}>
             <div className="relative">
-              <input className={cn(inputCls, "pr-16 font-mono text-lg tabular-nums")} inputMode="decimal" placeholder="0.0" value={amount} onChange={(e) => setAmount(cleanDecimal(e.target.value, decimals))} />
+              <input className={cn(inputCls, "pr-16 font-mono text-lg tabular-nums sm:text-lg")} inputMode="decimal" aria-label="Deposit amount" autoComplete="off" placeholder="0.0" value={amount} onChange={(e) => setAmount(cleanDecimal(e.target.value, decimals))} />
               <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs text-white/40">{asset}</span>
             </div>
           </Field>
@@ -188,8 +191,8 @@ function LiveDeposit({
 
         <div className="rounded-xl border border-white/[0.06] bg-ink p-4">
           <p className="text-[11px] uppercase tracking-[0.16em] text-white/35">Company wallet</p>
-          <button onClick={copy} className="mt-1 flex w-full items-center justify-between gap-2 break-all text-left font-mono text-xs text-white/80 hover:text-white">
-            {companyWallet} <Copy className="h-3.5 w-3.5 shrink-0 text-white/40" />
+          <button onClick={copy} className="mt-1 flex min-h-[44px] w-full items-center justify-between gap-2 text-left font-mono text-xs text-white/80 hover:text-white" aria-label="Copy company wallet address">
+            <span className="min-w-0 break-all">{companyWallet}</span> <Copy className="h-3.5 w-3.5 shrink-0 text-white/40" />
           </button>
           <p className="mt-2 text-[11px] text-white/35">Elysium · chain {chainId}</p>
         </div>

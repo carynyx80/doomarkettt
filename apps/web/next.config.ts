@@ -1,14 +1,9 @@
 import type { NextConfig } from "next";
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000").replace(/\/$/, "");
-
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ["@doomarket/shared"],
-  async rewrites() {
-    // Proxy the API through the web origin so the session cookie is first-party.
-    return [{ source: "/api/:path*", destination: `${API_URL}/:path*` }];
-  },
+  // /api/* is proxied to the API by app/api/[...path]/route.ts (first-party session cookie).
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "**" },

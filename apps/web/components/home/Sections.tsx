@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowDownToLine, ArrowUpFromLine, GraduationCap, Plus, Rocket } from "lucide-react";
 import Link from "next/link";
 import { useId, useState } from "react";
-import { LogoMark } from "@/components/sidebar/Logo";
+import { LogoMark } from "@/components/brand/LogoMark";
 import { cn } from "@/lib/cn";
 import { EnterAppButton } from "./EnterAppButton";
 
@@ -28,7 +28,7 @@ export function HomeNav() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="mx-auto mt-3 flex max-w-6xl items-center justify-between rounded-full border border-black/[0.06] bg-white/70 px-3 py-2 shadow-[0_8px_30px_rgba(10,10,11,0.05)] backdrop-blur-xl mx-3 sm:mx-6 sm:px-4 xl:mx-auto">
         <Link href="/" className="flex items-center gap-2" aria-label="DOOMARKET home">
-          <LogoMark className="h-7 w-7" />
+          <LogoMark className="h-8 w-8" />
           <span className="font-display text-sm font-extrabold tracking-tight sm:text-base">DOOMARKET</span>
         </Link>
         <nav className="hidden items-center gap-6 text-sm font-semibold text-black/60 md:flex" aria-label="Marketing">
@@ -227,7 +227,7 @@ export function Footer() {
     <footer className="relative z-10 bg-ink px-4 py-12 text-white sm:px-6">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
-          <LogoMark />
+          <LogoMark variant="tile" className="h-10 w-10" />
           <div>
             <div className="font-display font-extrabold">DOOMARKET</div>
             <div className="text-xs text-white/45">Launch in the dark.</div>

@@ -1,0 +1,12 @@
+{
+  "name": "darkbid",
+  "private": true,
+  "packageManager": "pnpm@10.12.1",
+  "scripts": {
+    "build": "pnpm -r --filter ./packages/** build && pnpm -r --filter ./apps/** build",
+    "test": "pnpm -r test",
+    "dev:api": "pnpm --filter @darkbid/api dev",
+    "dev:web": "pnpm --filter @darkbid/web dev",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

@@ -1,0 +1,225 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String   @id @default(cuid())
+  address          String   @unique // lowercase
+  handleNo         Int      @unique @default(autoincrement())
+  xHandle          String?
+  leaderboardOptIn Boolean  @default(false)
+  withdrawNonce    BigInt   @default(0)
+  paperFunded      Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  tokens           Token[]
+  trades           Trade[]
+  withdrawals      Withdrawal[]
+}
+
+model AuthNonce {
+  nonce     String   @id
+  expiresAt DateTime
+}
+
+enum AccountKind {
+  USER
+  CURVE
+  RESERVE
+  PLATFORM_FEES
+  WITHDRAW_HOLD
+  EXTERNAL
+  MINT
+  FAUCET
+}
+
+/// Double-entry ledger account. id is a deterministic key, e.g. "USER:<userId>:HYPE".
+model LedgerAccount {
+  id        String      @id
+  kind      AccountKind
+  userId    String?
+  tokenId   String?
+  asset     String
+  balance   Decimal     @default(0) @db.Decimal(78, 0)
+  updatedAt DateTime    @updatedAt
+  postings  Posting[]
+
+  @@index([asset, kind])
+  @@index([userId])
+}
+
+model JournalEntry {
+  id        String    @id @default(cuid())
+  type      String
+  ref       String?
+  createdAt DateTime  @default(now())
+  postings  Posting[]
+
+  @@index([type, ref])
+}
+
+model Posting {
+  id        String        @id @default(cuid())
+  entryId   String
+  accountId String
+  asset     String
+  amount    Decimal       @db.Decimal(78, 0)
+  entry     JournalEntry  @relation(fields: [entryId], references: [id])
+  account   LedgerAccount @relation(fields: [accountId], references: [id])
+
+  @@index([accountId])
+}
+
+enum TokenStatus {
+  LIVE
+  GRADUATING
+  GRADUATED
+}
+
+model Token {
+  id              String      @id @default(cuid())
+  name            String
+  ticker          String
+  description     String      @default("")
+  imageUrl        String?
+  socials         Json        @default("{}")
+  creatorId       String
+  showCreatorX    Boolean     @default(false)
+  status          TokenStatus @default(LIVE)
+  hidden          Boolean     @default(false)
+  liveAt          DateTime    @default(now())
+  virtualHype     Decimal     @db.Decimal(78, 0)
+  virtualToken    Decimal     @db.Decimal(78, 0)
+  realHype        Decimal     @default(0) @db.Decimal(78, 0)
+  tokensRemaining Decimal     @db.Decimal(78, 0)
+  volumeHype      Decimal     @default(0) @db.Decimal(78, 0)
+  holderCount     Int         @default(0)
+  contractAddress String?
+  poolAddress     String?
+  graduatedAt     DateTime?
+  createdAt       DateTime    @default(now())
+  creator         User        @relation(fields: [creatorId], references: [id])
+  trades          Trade[]
+  graduation      Graduation?
+
+  @@index([status, hidden, liveAt])
+}
+
+model Trade {
+  id          String   @id @default(cuid())
+  tokenId     String
+  userId      String
+  side        String // buy | sell
+  hypeAmount  Decimal  @db.Decimal(78, 0) // gross HYPE in (buy) / out (sell, after fee)
+  tokenAmount Decimal  @db.Decimal(78, 0)
+  fee         Decimal  @db.Decimal(78, 0)
+  priceAfter  Decimal  @db.Decimal(78, 0)
+  createdAt   DateTime @default(now())
+  token       Token    @relation(fields: [tokenId], references: [id])
+  user        User     @relation(fields: [userId], references: [id])
+
+  @@index([tokenId, createdAt])
+  @@index([userId, createdAt])
+}
+
+enum DepositStatus {
+  CREDITED
+  ORPHANED
+}
+
+model Deposit {
+  id          String        @id @default(cuid())
+  txHash      String
+  logIndex    Int           @default(-1) // -1 = native transfer
+  fromAddress String
+  userId      String
+  asset       String
+  amount      Decimal       @db.Decimal(78, 0)
+  blockNumber BigInt
+  blockHash   String
+  status      DepositStatus @default(CREDITED)
+  createdAt   DateTime      @default(now())
+
+  @@unique([txHash, logIndex])
+  @@index([userId])
+  @@index([blockNumber])
+}
+
+model ProcessedBlock {
+  number BigInt @id
+  hash   String
+}
+
+model ChainCursor {
+  id          String @id
+  blockNumber BigInt
+}
+
+enum WithdrawalStatus {
+  PENDING
+  REVIEW
+  APPROVED
+  BROADCAST
+  CONFIRMED
+  FAILED
+  REJECTED
+}
+
+model Withdrawal {
+  id          String           @id @default(cuid())
+  userId      String
+  asset       String
+  amount      Decimal          @db.Decimal(78, 0)
+  destination String
+  nonce       BigInt
+  status      WithdrawalStatus @default(PENDING)
+  txHash      String?
+  txNonce     Int?
+  error       String?
+  attempts    Int              @default(0)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  user        User             @relation(fields: [userId], references: [id])
+
+  @@unique([userId, nonce])
+  @@index([status])
+}
+
+enum GraduationStep {
+  DEPLOY
+  APPROVE
+  ADD_LIQUIDITY
+  BURN_LP
+  BURN_UNSOLD
+  FINALIZE
+  DONE
+}
+
+model Graduation {
+  id           String         @id @default(cuid())
+  tokenId      String         @unique
+  step         GraduationStep @default(DEPLOY)
+  hypeAmount   Decimal        @db.Decimal(78, 0)
+  unsoldTokens Decimal        @db.Decimal(78, 0)
+  tokenAddress String?
+  pairAddress  String?
+  deployTx     String?
+  approveTx    String?
+  liquidityTx  String?
+  burnLpTx     String?
+  burnUnsoldTx String?
+  attempts     Int            @default(0)
+  lastError    String?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  token        Token          @relation(fields: [tokenId], references: [id])
+}
+
+model Setting {
+  key   String @id
+  value Json
+}
